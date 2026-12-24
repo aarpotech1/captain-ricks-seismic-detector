@@ -1,0 +1,29 @@
+CREDITS — CAPTAIN RICK'S SEISMIC DETECTOR
+Every person and project whose work helped build her, named with
+what they gave and under what license. Nobody's work rides in her
+unnamed. (The Captain's acknowledgment law, Dec 23, 2026.)
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: her papers record this as the +0.1 Notes & Credits Update (no version number stood on her papers to bump).
+
+THE MAKERS
+  Captain Rick of AARPOTECH — design, direction, and the word on
+  every build. Sunny at the desk — build and papers. AARPOTECH's own
+  code rides under the license in this folder.
+
+DATA — NAMED WITH THANKS
+  The U.S. Geological Survey (USGS) — the live earthquake feed she
+  reads at open and every 60 seconds, and the Did You Feel It road
+  her REPORT EARTHQUAKES door leads to.
+  IRIS / EarthScope — the FDSN station data behind her station
+  analysis.
+  OpenStreetMap — the map under her live view; © OpenStreetMap
+  contributors.
+
+LANGUAGES & PLATFORMS — THANKED BY NAME
+  Python — the Python Software Foundation and the Python community
+  (python.org). Her core is written in Python.
+  The web platform — HTML, CSS, and JavaScript, the open standards
+  kept by the W3C and the WHATWG. Her face is written in them.
+
+THE HOUSE'S OWN WORK
+  A standalone detector — live feed, station analysis, live map, phone motion, and sound on by default — that read 255 events in her Space the night she was verified.

@@ -1,0 +1,242 @@
+THE CAPTAIN'S COMPILED NOTES — CAPTAIN RICK'S SEISMIC DETECTOR
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+the README's credits.
+
+Compiled from:
+  - BUILD-NOTES.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: BUILD-NOTES.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S SEISMIC DETECTOR — BUILD NOTES
+Built December 23, 2026 (the Captain's order, 20:22), by AARPOTECH.
+
+WHAT SHE IS
+-----------
+The Movement Detector's machinery — live USGS feed, quake list with
+magnitude and distance from home, M2.5+ watch, seismic station
+analysis, the REPORT road out to USGS Did You Feel It — stood up as
+her own standalone program under her own name: her own folder, her
+own panel, her own papers. The Movement Detector's own files were
+not touched, renamed, or deleted. She adds what the Captain
+ordered on top: the live map, the update-package system, the
+Essence Browser add-on form, and the Captain's helm-console picture
+on her face.
+
+THIS IS NOT A TOY — she reads REAL seismic data and reports it.
+She detects and reports; she does not predict.
+
+TERMS (the Captain's final word)
+--------------------------------
+$5.99, once. BUY IT ONCE — IT'S YOURS FOR LIFE. No expiry of any
+kind. Built to run 24 hours a day. Updates free and automatic, for
+life. One product — there is no demo. Under the AARPOTECH
+Attribution License (LICENSE.txt).
+
+COMPILE
+-------
+All 5 Python files (detector core, updater, package maker,
+installer, uninstaller) compile clean under the bench Python
+3.14.11. The panel's own script passes node --check.
+
+LIVE VERIFICATION — REAL USGS FEED (Dec 24, 01:26–01:31 UTC)
+------------------------------------------------------------
+Past-day feed, read live by the Python core:
+  257 events on the feed at first read (255 a few minutes later —
+  the USGS revises its feed as events settle; both engines read
+  the same settled feed and agreed on every stable number).
+  Bands: under M1: 41 · M1–2.9: 188 · M3–4.9: 22 · M5+: 5.
+  BIGGEST: M5.3, South Sandwich Islands region, 2026-12-23 16:21
+    UTC, depth 35 km, 7,735 mi from home; energy ~5.62e12 J,
+    about 1.3 kilotons TNT (USGS estimate).
+  NEAREST: M1.6, 6 km NW of Ridgely, Tennessee, 514 mi from home.
+  MOST RECENT: M2.6, 135 km SSE of Perryville, Alaska, 01:21 UTC.
+  Fetch load 0.6s of the 30s budget.
+Station analysis (FDSN), same run:
+  Around the biggest event: 2 stations on record within 10
+    degrees, 2 operating; closest II HOPE, Hope Point, South
+    Georgia Island, 497 mi.
+  Around home: 688 stations on record within ~300 mi, 321
+    operating; closest LM NE8K, Bath, MI, 10 mi.
+The panel's own parsing code, run in node against the same live
+feeds, returned the same biggest event (us7000u83r, M5.3, 7,735
+mi), the same nearest (Ridgely, Tennessee, 514 mi), the same most
+recent (M2.6), and the same station counts (2/2; 688/321, same
+closest 5 in the same order). The DYFI road answers live (the
+USGS data/dyfi page and a per-event tellus page both returned
+HTTP 200).
+Face picture: rendered from the real panel with a live report
+posted (255 events, biggest M5.3) — in the sandbox the browser
+has no direct internet route, so the render ran through a
+same-origin relay that fetched the real USGS/FDSN responses
+verbatim; only the two data-endpoint addresses in the render copy
+pointed at the relay. The shipped panel points at the real
+addresses, and her logic was verified against the live feeds
+directly (above).
+
+UPDATE SYSTEM — BENCH PROOF
+---------------------------
+Two test packages made with make_update_package.py:
+  Package 1 (Bench Proof, 2 files): APPLIED — both files landed
+    checksum-verified; shelf.json recorded it with its zip SHA-256
+    (196e67e9…) and the time (2026-12-24 01:33 UTC); the package
+    was consumed and staging purged.
+  Package 2 (payload byte changed after checksums were made):
+    REFUSED — "checksum mismatch: VERSION.txt — not applied"; the
+    package was moved to updates/refused/ unapplied, and the
+    program's VERSION.txt still reads stamp 1.
+  Staging left behind after both runs: none.
+The house check reads the program's private GitHub shelf
+(updates/index.json) with the house sign-in where the machine
+carries one, and says so plainly where it cannot.
+
+INSTALL / UNINSTALL — BENCH PROOF
+---------------------------------
+install.py placed all 25 program files into a clean folder,
+checksum-verified every copy (the manifest re-verified
+independently, 25/25), and the installed core compiled clean.
+uninstall.py removed exactly the install record — 27 removals
+(25 files + manifest + install report). The one file left
+standing was the __pycache__ copy my own compile check had just
+made in the bench folder — not in the install record, so the
+uninstaller named it and left it, exactly as designed. Files an
+owner makes afterwards (the seismic log, the shelf record) are
+not the installer's to take and are left standing, named.
+
+THE ADD-ON
+----------
+addon/ carries the detector in the Essence Browser's own add-on
+pattern (a named tile carrying the door it opens), self-contained
+with her own assets. Optional means optional: the owner adds her
+by choice and removes her the same way; nothing installs itself.
+
+MAP
+---
+The house map control (Meta hatch-maps) with its helper, local
+copies in assets/ — the Captain's ask named OpenStreetMap tiles
+"or an equivalent free shelf"; the house runtime is the
+equivalent used, its attribution kept visible on the map. Quakes
+plot as magnitude-scaled circles (green under M3, amber M3–4.9,
+red M5+); home is a marked place; tapping a quake names it. On a
+device where the map cannot run, the screen says so and the
+report and graph carry the same readings.
+
+ADDENDUM — DEC 23, 2026, EVENING: LIVE WIRING, RADIO, SOUND FIXES
+-----------------------------------------------------------------
+The Captain's orders after his own hands-on test: "The maps, the
+live maps, and all the buttons work and everything... hook it up
+and have it LIVE"; "Give it sound — live radio sound, a radio
+card, the proper drivers, everything to click"; "The report
+button didn't work for me — I just want ALL the buttons to work.
+Put a speaker in it so you can hear it"; and over all of it:
+"Make it real."
+* THE SPACE went live: its panel now reads the USGS feed and the
+  FDSN station service itself, in the visitor's browser, over the
+  free links (both services answer cross-origin reads — verified
+  from their own response headers: Access-Control-Allow-Origin: *
+  on the USGS GeoJSON and on the FDSN service through its
+  EarthScope redirect). The build-time snapshot and its labels
+  came out. What a page cannot do — poll while closed, read the
+  local shelf file — is labeled on its face, with the Python core
+  named as the carrier of those duties.
+* RADIO CARD (both panels — program and Space): SomaFM Groove
+  Salad, a genuinely free listener-supported station, streamed
+  from SomaFM's own server (ice1.somafm.com — verified answering,
+  HTTP 200, Icecast) through the device's speaker, under SomaFM's
+  terms for personal listening, named and credited on the card
+  and in the README. A listening post beside the watch — labeled
+  as no seismic source.
+* EVERYTHING CLICKS, AND THE SPEAKER IS REAL: every control in
+  the panel carries its click through the Web Audio engine behind
+  the SOUND switch. The Captain's fix: phones lock audio until a
+  real tap — the first tap anywhere now creates/resumes the audio
+  context inside the tap, and turning SOUND ON plays two
+  confirmation tones out loud, so ON means heard. The SOUND
+  switch clicks before it mutes; the WATCH switch clicks both
+  ways. The report road stands as plain direct anchors to each
+  event's USGS Did You Feel It page (the eventpage tellus page) —
+  no window.open, nothing a popup rule can stop.
+* SOUND-DRIVERS.txt joined the package: the sound-driver
+  manifest in the fleet's doctrine form (official channels only),
+  naming what her sound stands on per platform. install.py's file
+  list carries it — 26 files now.
+Live cross-check at this addendum (Dec 24, 01:49 UTC), the
+program's own core against the raw feed: 256 events on the feed,
+255 with magnitudes; biggest M5.3 South Sandwich Islands
+(us7000u83r), 7,735 mi; nearest M1.6 Ridgely, Tennessee, 514 mi;
+stations around home 688 on record / 321 operating, closest
+LM NE8K, Bath, MI, 10 mi; around the biggest event 2 / 2,
+closest II HOPE, 497 mi.
+
+ADDENDUM 2 — DEC 23, 2026, NIGHT: THE CONTROLLER AND THE ANTENNAS
+------------------------------------------------------------------
+* THE CONTROLLER (the Captain's correction + suspicion): no
+  mouse is built into the program — a connected mouse is her
+  CONTROLLER, standard pointer input beside touch. The Captain
+  suspected missing controller support was what failed his
+  REPORT press. The audit drove every control the controller way
+  (pointerover → pointerdown → pointerup → click) in the bench
+  harness: 17/17 controller checks on BOTH panels — all 24
+  buttons answer the mouse, REPORT included (it posts), the
+  mouse's own pointerdown unlocks the audio road, and a static
+  sweep found NO touch-only gating anywhere in the program panel
+  (no touchstart listeners; the one touchend is the audio-unlock
+  pair, standing beside pointerdown). Named plainly: the fault
+  the Captain suspected does not exist in the shipped program
+  panel — every control was already on click, which mouse and
+  touch both speak. What WAS missing for the controller was
+  hover: buttons now answer a hovering pointer on all five
+  control classes (standard CSS :hover, nothing mouse-specific
+  built in). The wheel: the panel traps no scrolling — the page
+  scrolls as pages do and the map zooms on its own wheel, the
+  platform's standard roads.
+* THE ANTENNAS (the Captain's doctrine: the phone's sensors are
+  her antennas): the Phone Motion road checked three ways on
+  both panels — no-sensor (plain statement), permission denied
+  (plain statement), permission granted (live: meter read
+  3.19 m/s² on fed test motion, peak recorded, stop worked) —
+  6/6 per panel. ANTENNA-DRIVERS.txt joined the package: the
+  sensor-driver manifest in the fleet doctrine — iPhone
+  (DeviceMotionEvent + the owner's-tap permission road; drivers
+  are Apple's, inside iOS), Android (same interface, maker's
+  drivers), desktop core (no local sensor claimed; her antennas
+  there are the feeds). install.py carries it — 27 files now.
+
+ADDENDUM — THE AUTO ROADS (the Captain's orders, Dec 23, 2026, late)
+------------------------------------------------------------------
+* ROAD ONE MADE THE DEFAULT: the panels no longer wait for a
+  press or a #run deep link. At open she reads the USGS feed on
+  her own and the 60-second re-read stands from the same moment;
+  the old 24-HOUR WATCH switch is now the AUTO-UPDATE switch
+  (ON at open; OFF pauses, the last read stands). Her face says
+  it in the Captain's terms — AUTO-UPDATED FROM THE USGS PAGE
+  SHE'S LINKED TO — and the index line reads LAST AUTO-READ with
+  the time. The Updates screen names the two roads apart: Road
+  One (her data, from USGS, data only) and Road Two (her
+  program, house update packages, checksum-verified, applied at
+  open). The Python core's roads did not change.
+* AUTOMATIC SOUND: soundOn at open, as before — now the unlock
+  carries the proof tones from ANY first tap (the resume promise
+  is awaited; tones schedule only on a running context — tone()
+  returns early on a non-running engine after asking it to
+  resume). The SOUND switch's first touch is the unlock, never
+  a mute (the stray-tap trap is closed in the shipped panels,
+  not only the Space); past the unlock it reads MUTED/ON as a
+  mute for the moment. A suspended engine is resumed by the next
+  touch anywhere. SOUND-DRIVERS.txt and the face note state the
+  behavior in plain words. Sound resources unchanged: her tones
+  are synthesized in-house on the Web Audio road (W3C standard,
+  no files, nothing fetched, nothing paid); the fleet's native
+  media road (SDL, libsdl-org on GitHub, zlib) stands named in
+  SOUND-DRIVERS.txt as before.
