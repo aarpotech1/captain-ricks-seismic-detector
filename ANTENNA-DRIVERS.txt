@@ -57,4 +57,25 @@ reading on a Captain's own iPhone is proven the day he presses
 START — the road is the platform's own, and the checks above
 cover every branch the panel itself controls.
 
+HELD BY LINK — THE FLEET DRIVER LINK LIBRARY
+---------------------------------------------
+The Captain's closing word (Dec 23, 2026): her drivers are held
+BY LINK in the fleet's Driver Link Library — the library the
+fleet job builds, where every fleet program's driver entries
+stand as links, not copies. Her antenna entries in that library,
+cited here by name, are:
+  * iPhone sensor drivers — Apple's channel: iOS itself, updated
+    only through Apple's own iOS updates (on the phone: Settings
+    → General → Software Update). No third-party link exists for
+    these, and none is printed — the library carries the entry
+    by name, and the phone's own settings are the road.
+  * Android sensor drivers — the device maker's channel: the
+    maker's own system updates, by maker name.
+  * The network antennas (desktop road) — the USGS earthquake
+    feed and the FDSN station service addresses, which stand in
+    the program's own source and papers.
+When the fleet library lands, these named entries take the
+library's own links where links exist; this manifest is the
+citation, the library is the shelf.
+
 "Captain Rick's Seismic Detector, by AARPOTECH"

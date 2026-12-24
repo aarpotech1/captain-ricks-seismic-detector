@@ -60,4 +60,25 @@ takes a driver from an unofficial channel; and never makes a sound
 the SOUND switch did not allow (the radio answers to its own
 PLAY/STOP, and says so on its card).
 
+HELD BY LINK — THE FLEET DRIVER LINK LIBRARY
+---------------------------------------------
+The Captain's closing word (Dec 23, 2026): her drivers are held
+BY LINK in the fleet's Driver Link Library — the library the
+fleet job builds, where every fleet program's driver entries
+stand as links, not copies. Her entries in that library, cited
+here by name, are the entries above; the links themselves, as
+they already stand in the fleet's bench driver record
+(ricky-build/drivers-manifest.json), are:
+  * Audio and input drivers — Windows Update channel:
+    https://support.microsoft.com/en-us/windows/update-drivers-25c313b1-876a-4494-b1c4-1cbd49368590
+  * SDL, the fleet's native media road — libsdl-org releases:
+    https://github.com/libsdl-org/SDL/releases
+  * GPU/driver channels (the maker's own, for the hardware road):
+    https://www.nvidia.com/Download/index.aspx
+    https://www.amd.com/en/support/download/drivers.html
+    https://www.intel.com/content/www/us/en/download-center/detect.html
+When the fleet library lands, these named entries take the
+library's own links without a word of the doctrine changing;
+this manifest is the citation, the library is the shelf.
+
 "Captain Rick's Seismic Detector, by AARPOTECH"
