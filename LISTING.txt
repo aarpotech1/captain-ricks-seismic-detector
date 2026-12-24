@@ -29,9 +29,11 @@ where it counts.
 Her face is a ship's instrument panel: the Captain's picture, the
 big REPORT EARTHQUAKES button, a LIVE MAP with the quakes plotted
 at their real coordinates and home marked, the 24-hour graph, the
-load meters, the station analysis, and your phone's own motion
-sensing where your device exposes it — each instrument on its own
-screen, sound behind its own switch.
+load meters, the station analysis, a RADIO card (a free SomaFM
+listening post beside the watch, out of your phone's own speaker),
+and your phone's own motion sensing where your device exposes it —
+each instrument on its own screen, and sound on every button,
+behind its own switch.
 
 BUILT TO RUN 24 HOURS A DAY — the watch polls the feed around the
 clock and speaks up for new earthquakes at M2.5 and above.

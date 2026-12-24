@@ -44,6 +44,7 @@ FILES = [
     "addon/assets/map_helpers.js",
     "addon/ADDON-README.txt",
     "README.txt",
+    "SOUND-DRIVERS.txt",
     "LICENSE.txt",
     "LISTING.txt",
     "MARKETING.txt",

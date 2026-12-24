@@ -218,6 +218,7 @@
           <button class="menu-btn" type="button" data-go="scr-map">Live Map <span id="dot-map" class="dot hidden">&#9679;</span></button>
           <button class="menu-btn" type="button" data-go="scr-graph">Graph &amp; Meters <span id="dot-graph" class="dot hidden">&#9679;</span></button>
           <button class="menu-btn" type="button" data-go="scr-stations">Station Analysis <span id="dot-stations" class="dot hidden">&#9679;</span></button>
+          <button class="menu-btn" type="button" data-go="scr-radio">Radio</button>
           <button class="menu-btn" type="button" data-go="scr-motion">Phone Motion</button>
           <button class="menu-btn" type="button" data-go="scr-updates">Updates</button>
           <button class="menu-btn" type="button" data-go="scr-about">About This Device</button>
@@ -316,6 +317,25 @@
         <div class="well">
           <h3>Around Home</h3>
           <div id="stationHomeBody"><div class="note">Runs with the report — the stations watching over home ground.</div></div>
+        </div>
+      </section>
+
+      <!-- ============ RADIO ============ -->
+      <section id="scr-radio" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Radio</h2>
+        </div>
+        <div class="well">
+          <h3>The Listening Post</h3>
+          <div class="line">A radio card beside the watch: <b>SomaFM — Groove Salad</b>, a free internet radio station, streamed live over a free link and played through this device's own speaker. It is a listening post for the watchman — music to stand the watch by. It is not a seismic source and it reports nothing about the ground.</div>
+          <div class="line" style="margin-top:10px;">SomaFM is free for personal listening, listener-supported, and rides here under its own terms — the stream is theirs, sent by their server straight to your speaker; this device only tunes it in. Support them if you enjoy them: <a class="road" href="https://somafm.com/" target="_blank" rel="noopener">somafm.com</a></div>
+          <audio id="radioAudio" preload="none" src="https://ice1.somafm.com/groovesalad-128-mp3"></audio>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button id="radioBtn" class="tone-btn" type="button" style="min-height:52px; font-size:15px;">Play the radio</button>
+            <span id="radioState" class="line">Radio off.</span>
+          </div>
+          <div class="note" style="margin-top:10px;">The radio answers to its own PLAY/STOP. The panel's clicks, meter tones, and watch alerts answer to the SOUND switch on the index. Your device's volume keys set how loud.</div>
         </div>
       </section>
 
@@ -479,6 +499,26 @@
           osc.start(t0); osc.stop(t0 + dur + 0.02);
         } catch (e) { /* sound is an instrument, never a blocker */ }
       }
+      /* Phones lock audio until a real tap. The first tap anywhere on
+         the panel unlocks the speaker road (context created/resumed
+         inside the tap), so a switch that says ON means sound heard. */
+      function unlockAudio() {
+        if (!soundOn) return;
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        } catch (e) { /* no audio road on this device; the screens say so */ }
+      }
+      function firstTapUnlock() {
+        unlockAudio();
+        window.removeEventListener("pointerdown", firstTapUnlock, true);
+        window.removeEventListener("touchend", firstTapUnlock, true);
+      }
+      window.addEventListener("pointerdown", firstTapUnlock, true);
+      window.addEventListener("touchend", firstTapUnlock, true);
+
       function sndClick() { tone(840, 0.06, "square", 0.03); }
       function sndOK() { tone(660, 0.09, "square", 0.04); tone(990, 0.12, "square", 0.04, 0.1); }
       function sndErr() { tone(150, 0.22, "sawtooth", 0.05); }
@@ -844,13 +884,20 @@
 
       /* ---------- switches ---------- */
       el("soundBtn").addEventListener("click", function () {
-        soundOn = !soundOn;
-        this.textContent = soundOn ? "ON" : "OFF";
-        this.className = soundOn ? "on" : "";
-        if (soundOn) sndClick();
+        if (soundOn) {
+          sndClick(); /* the click is heard, then the sound goes off */
+          soundOn = false;
+          this.textContent = "OFF"; this.className = "";
+        } else {
+          soundOn = true;
+          this.textContent = "ON"; this.className = "on";
+          unlockAudio(); /* this tap itself unlocks the speaker road */
+          sndOK();       /* the audible proof: two tones, out loud */
+        }
       });
       el("watchBtn").addEventListener("click", function () {
         if (watchTimer) {
+          sndClick();
           clearInterval(watchTimer); watchTimer = null;
           this.textContent = "OFF"; this.className = "";
           setStatus("WATCH OFF — LAST REPORT STANDS", "");
@@ -862,6 +909,31 @@
           setStatus("24-HOUR WATCH ON — RE-READING EVERY 60 SECONDS", "live");
         }
       });
+      /* ---------- radio: the listening post (SomaFM, free link) ---------- */
+      var radioPlaying = false;
+      el("radioBtn").addEventListener("click", function () {
+        sndClick();
+        var au = el("radioAudio"), st = el("radioState"), btn = this;
+        if (radioPlaying) {
+          au.pause();
+          radioPlaying = false;
+          btn.textContent = "Play the radio";
+          st.textContent = "Radio off.";
+        } else {
+          st.textContent = "Tuning in…";
+          var pr = au.play();
+          var settle = function (ok) {
+            radioPlaying = ok;
+            btn.textContent = ok ? "Stop the radio" : "Play the radio";
+            st.textContent = ok ? "Playing — SomaFM Groove Salad, live." :
+              "The radio stream could not be started on this device. The watch instruments work in full either way.";
+            if (!ok) sndErr();
+          };
+          if (pr && pr.then) pr.then(function () { settle(true); }, function () { settle(false); });
+          else settle(!au.paused);
+        }
+      });
+
       el("bigTone").addEventListener("click", function () {
         if (lastBiggest) sndMeter(lastBiggest.mag / 10);
         else { sndClick(); el("bigVal").textContent = "run a report first"; }

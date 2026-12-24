@@ -110,3 +110,50 @@ plot as magnitude-scaled circles (green under M3, amber M3–4.9,
 red M5+); home is a marked place; tapping a quake names it. On a
 device where the map cannot run, the screen says so and the
 report and graph carry the same readings.
+
+ADDENDUM — DEC 23, 2026, EVENING: LIVE WIRING, RADIO, SOUND FIXES
+-----------------------------------------------------------------
+The Captain's orders after his own hands-on test: "The maps, the
+live maps, and all the buttons work and everything... hook it up
+and have it LIVE"; "Give it sound — live radio sound, a radio
+card, the proper drivers, everything to click"; "The report
+button didn't work for me — I just want ALL the buttons to work.
+Put a speaker in it so you can hear it"; and over all of it:
+"Make it real."
+* THE SPACE went live: its panel now reads the USGS feed and the
+  FDSN station service itself, in the visitor's browser, over the
+  free links (both services answer cross-origin reads — verified
+  from their own response headers: Access-Control-Allow-Origin: *
+  on the USGS GeoJSON and on the FDSN service through its
+  EarthScope redirect). The build-time snapshot and its labels
+  came out. What a page cannot do — poll while closed, read the
+  local shelf file — is labeled on its face, with the Python core
+  named as the carrier of those duties.
+* RADIO CARD (both panels — program and Space): SomaFM Groove
+  Salad, a genuinely free listener-supported station, streamed
+  from SomaFM's own server (ice1.somafm.com — verified answering,
+  HTTP 200, Icecast) through the device's speaker, under SomaFM's
+  terms for personal listening, named and credited on the card
+  and in the README. A listening post beside the watch — labeled
+  as no seismic source.
+* EVERYTHING CLICKS, AND THE SPEAKER IS REAL: every control in
+  the panel carries its click through the Web Audio engine behind
+  the SOUND switch. The Captain's fix: phones lock audio until a
+  real tap — the first tap anywhere now creates/resumes the audio
+  context inside the tap, and turning SOUND ON plays two
+  confirmation tones out loud, so ON means heard. The SOUND
+  switch clicks before it mutes; the WATCH switch clicks both
+  ways. The report road stands as plain direct anchors to each
+  event's USGS Did You Feel It page (the eventpage tellus page) —
+  no window.open, nothing a popup rule can stop.
+* SOUND-DRIVERS.txt joined the package: the sound-driver
+  manifest in the fleet's doctrine form (official channels only),
+  naming what her sound stands on per platform. install.py's file
+  list carries it — 26 files now.
+Live cross-check at this addendum (Dec 24, 01:49 UTC), the
+program's own core against the raw feed: 256 events on the feed,
+255 with magnitudes; biggest M5.3 South Sandwich Islands
+(us7000u83r), 7,735 mi; nearest M1.6 Ridgely, Tennessee, 514 mi;
+stations around home 688 on record / 321 operating, closest
+LM NE8K, Bath, MI, 10 mi; around the biggest event 2 / 2,
+closest II HOPE, 497 mi.

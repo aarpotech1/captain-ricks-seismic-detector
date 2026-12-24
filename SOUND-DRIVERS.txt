@@ -1,0 +1,63 @@
+CAPTAIN RICK'S SEISMIC DETECTOR — SOUND DRIVERS MANIFEST
+manifest: seismic-sound/1
+The proper driver set for this program's sound, platform by
+platform, in the fleet's driver doctrine (the bench build's form):
+every entry names its layer, its channel — official maker or OS
+channels ONLY, never random driver sites — and how it is verified.
+The panel installs NO drivers and downloads NONE: on phones and
+browsers the sound road is the platform's own, named below so an
+owner can see exactly what her sound stands on.
+
+1. THE PANEL — PHONES AND BROWSERS (where the sound is heard)
+   layer:   audio output — clicks, meter tones, watch alerts, radio
+   road:    the Web Audio API (clicks, tones, alerts) and the
+            standard audio element (the radio stream), both part of
+            every modern browser. No driver to install, no file to
+            fetch: the browser talks to the phone's own audio stack
+            (iPhone: Core Audio under Safari; Android: the system
+            audio under Chrome).
+   unlock:  phones lock audio until a real tap. The first tap
+            anywhere on the panel creates/resumes the audio context
+            inside that tap; the SOUND switch turned ON does the
+            same and answers with two audible tones, so ON means
+            heard. The radio starts only from its own PLAY tap.
+   verify:  the browser itself reports the audio context running;
+            the confirmation tones are the owner's own ears.
+
+2. WINDOWS (the Python core's machine)
+   layer:   audio hardware under the core's Windows road
+   road:    the operating system's own audio stack (WASAPI /
+            DirectSound, part of Windows). The panel opened in a
+            Windows browser rides entry 1.
+   channel: hardware audio drivers come through Windows Update, or
+            the hardware maker's own driver channel — directed,
+            never fetched by this program.
+   verify:  Windows Update's / the maker's own installer
+            verification.
+
+3. LINUX (the Python core's machine)
+   layer:   audio hardware under the core's Linux road
+   road:    the distribution's own audio stack (PipeWire /
+            PulseAudio / ALSA, part of the OS). The panel opened in
+            a Linux browser rides entry 1.
+   channel: the distribution's own packages only.
+   verify:  the distribution's package verification.
+
+4. THE FLEET'S NATIVE MEDIA ROAD (named for the record)
+   layer:   media / audio for native house builds
+   name:    SDL (Simple DirectMedia Layer), the fleet's named
+            media road, from the libsdl-org official releases,
+            zlib license — the bench build's driver manifest
+            carries the entry in full. This program's panel does
+            not need it (entry 1 is her road); it is named here so
+            the sound manifest tells the whole truth about the
+            fleet's sound.
+
+WHAT THIS PROGRAM NEVER DOES
+----------------------------
+It never installs, downloads, or updates a driver itself; never
+takes a driver from an unofficial channel; and never makes a sound
+the SOUND switch did not allow (the radio answers to its own
+PLAY/STOP, and says so on its card).
+
+"Captain Rick's Seismic Detector, by AARPOTECH"

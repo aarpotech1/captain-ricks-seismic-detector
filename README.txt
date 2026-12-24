@@ -40,10 +40,13 @@ WHAT SHE DOES
   the SOUND and 24-HOUR WATCH switches), then every instrument on
   its OWN screen: the report, the LIVE MAP (quakes plotted at their
   real coordinates, home marked), the graph (earthquakes per hour,
-  24 hours) with the load meters, the station analysis, the
-  phone's own motion sensing, the update shelf, and the about
-  screen. Sound for the buttons and the meters, behind its switch.
-  Only the open screen runs live.
+  24 hours) with the load meters, the station analysis, the RADIO
+  card (a free live radio listening post — SomaFM — beside the
+  watch, played through the device's own speaker), the phone's own
+  motion sensing, the update shelf, and the about screen. Sound
+  for EVERY button and the meters, behind its switch — and the
+  first tap unlocks the phone's audio, so a switch that says ON
+  means sound heard. Only the open screen runs live.
 
 PHONES — ALL OF THEM
 --------------------
@@ -84,6 +87,8 @@ WHAT'S IN THE PACKAGE
   updates/refused/                   refused packages sit here, unapplied
   addon/                             the Essence Browser add-on form (optional)
   README.txt                         this file
+  SOUND-DRIVERS.txt                  the sound-driver manifest — what
+                                     her sound stands on, per platform
   LICENSE.txt                        the AARPOTECH Attribution License
   LISTING.txt                        the store listing copy
   MARKETING.txt                      the launch post copy
@@ -127,6 +132,8 @@ DATA AND CREDIT
 Earthquake data: USGS (U.S. Government work, public domain).
 Station data: IRIS/EarthScope FDSN station service.
 Map data: (c) OpenStreetMap contributors.
+Radio: SomaFM (somafm.com) — their stream, free for personal
+listening under their terms; this program only tunes it in.
 Energy figures: the USGS Gutenberg-Richter relation — estimates,
 labeled as estimates wherever they print.
 
