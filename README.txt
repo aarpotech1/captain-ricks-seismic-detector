@@ -108,10 +108,38 @@ RUNNING HER
   python3 updater.py --report                        read the update shelf
   python3 install.py                                 install her properly
 
-Or open seismic-detector-panel.html and press REPORT EARTHQUAKES.
+Or open seismic-detector-panel.html — she reads the USGS feed on
+her own the moment she opens (REPORT EARTHQUAKES still re-reads
+on demand).
 
-UPDATES — FREE, AUTOMATIC, FOR LIFE
------------------------------------
+TWO UPDATE ROADS — NAMED APART, NEVER CONFUSED
+----------------------------------------------
+ROAD ONE — HER DATA: AUTO-UPDATED FROM THE USGS PAGE.
+Her earthquake data updates itself off the USGS page she is
+linked to (the USGS live feed). At open she reads it on her own;
+every 60 seconds she re-reads it, and each fresh read replaces
+the old in the report, the log, the graph, the map and the
+meters, with the read time shown. The Python core's watch mode
+runs the same road around the clock. This road carries DATA
+only — no program file ever travels on it.
+
+ROAD TWO — HER PROGRAM: HOUSE UPDATE PACKAGES.
+Program updates ride the section below: checksum-verified
+update packages, applied at open, free for life.
+
+SOUND — AUTOMATIC
+-----------------
+Her sound is ON by default and stays on. A phone browser locks
+audio until a human touch (the platform's rule): ANY first tap
+anywhere on her face is the unlock, answered with two proof
+tones once the engine is running; tones are only ever scheduled
+on a running engine. The SOUND switch is a mute for the moment,
+never a silent-by-default trap — its first touch unlocks instead
+of muting, and if the platform suspends the engine while she is
+open, the next touch resumes it.
+
+UPDATES — FREE, AUTOMATIC, FOR LIFE (ROAD TWO, IN FULL)
+-------------------------------------------------------
 Each update ships as its own update package (the house form, the
 same mechanism as the Tricorder's Update 1.1). The updater checks
 the house — the program's private shelf on the aarpotech1 GitHub —

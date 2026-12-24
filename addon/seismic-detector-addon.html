@@ -216,7 +216,7 @@
           <h1>Captain Rick's Seismic Detector</h1>
           <div class="sub">Real seismic detection &middot; USGS live feed &middot; built to run 24 hours a day</div>
           <img class="captain" src="captain-rick-helm-console.jpg" alt="Captain Rick at the helm console of the SS Doober" />
-          <div class="status"><span id="lamp" class="lamp"></span><span id="status">STANDBY — PRESS THE BUTTON FOR THE PAST DAY'S EARTHQUAKES</span></div>
+          <div class="status"><span id="lamp" class="lamp"></span><span id="status">AUTO-UPDATING FROM THE USGS PAGE — FIRST READ LANDING…</span></div>
         </div>
 
         <button id="reportBtn" class="report-btn" type="button">Report Earthquakes</button>
@@ -236,12 +236,23 @@
         <div class="switch-row">
           <span>SOUND</span>
           <button id="soundBtn" class="on" type="button">ON</button>
-          <span>24-HOUR WATCH</span>
-          <button id="watchBtn" type="button">OFF</button>
+          <span>AUTO-UPDATE</span>
+          <button id="watchBtn" class="on" type="button">ON</button>
         </div>
         <div class="note" style="text-align:center; margin-top:8px;">
-          The watch re-reads the feed every 60 seconds while this page stays open.
-          The Python core's watch mode runs the same watch around the clock.
+          AUTO-UPDATED FROM THE USGS PAGE SHE'S LINKED TO: she reads the live USGS feed
+          on her own the moment she opens, and re-reads every 60 seconds while this page
+          stays open — no button to press, nothing to wait for. Each fresh read replaces
+          the old everywhere: report, log, graph, map, meters. The read time stands on
+          the index, above. AUTO-UPDATE off pauses the re-reads; the last read stands.
+          The Python core keeps the same watch around the clock with the page closed.
+        </div>
+        <div class="note" style="text-align:center; margin-top:8px;">
+          SOUND IS AUTOMATIC: she comes up with her sound ON. The first tap anywhere on
+          her face unlocks the phone's speaker — the phone's own rule, not hers — and
+          answers with two tones so you know she's live. From that first touch on, her
+          clicks, tones, radio and alerts are simply ON. The SOUND switch only mutes
+          her for the moment; tap it again and she's back. She never starts silent.
         </div>
       </section>
 
@@ -254,7 +265,7 @@
         <div class="well">
           <h3>Past Day — USGS Live Feed</h3>
           <div id="reportBody">
-            <div class="note">No report yet. Press REPORT EARTHQUAKES on the index.</div>
+            <div class="note">She reads the USGS feed on her own at open — the report posts itself, and re-posts with every auto-read.</div>
           </div>
         </div>
         <div class="well">
@@ -380,8 +391,12 @@
           <h2>Updates</h2>
         </div>
         <div class="well">
-          <h3>Automatic Updates — Free, For Life</h3>
-          <div class="line">Buy it once — it's yours for life. Updates are free, and they apply themselves: the Python core checks the house (the aarpotech1 GitHub) for update packages, downloads them in order, verifies every file's checksum, applies them automatically, and clears the staging shelf. Nothing to buy again, nothing to renew.</div>
+          <h3>Road One — Her Data: Auto-Updated from the USGS Page</h3>
+          <div class="line">Her earthquake data updates ITSELF off the USGS page she is linked to — the USGS live feed at earthquake.usgs.gov. At open she reads it on her own; every 60 seconds she re-reads it, and each fresh read replaces the old in the report, the log, the graph, the map and the meters, with the read time standing on the index. This road carries DATA only. No program file ever travels on it, and nothing on it needs your hand.</div>
+        </div>
+        <div class="well">
+          <h3>Road Two — Her Program: House Update Packages</h3>
+          <div class="line">The program herself updates on a separate road, so the two are never confused. Buy it once — it's yours for life. Program updates are free, and they apply themselves: the Python core checks the house (the aarpotech1 GitHub) for update packages, downloads them in order, verifies every file's checksum, applies them automatically at open, and clears the staging shelf. Nothing to buy again, nothing to renew.</div>
           <div style="margin-top:12px;">
             <button id="shelfBtn" class="tone-btn" type="button" style="min-height:52px; font-size:15px;">Read the update shelf</button>
           </div>
@@ -488,7 +503,7 @@
         return div;
       }
 
-      /* ---------- sound: the house sound rule, behind its switch ---------- */
+      /* ---------- sound: AUTOMATIC — on by default; the switch only mutes ---------- */
       var soundOn = true, audioCtx = null;
       function tone(freq, dur, type, vol, delay) {
         if (!soundOn) return;
@@ -496,7 +511,7 @@
           var AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") audioCtx.resume();
+          if (audioCtx.state !== "running") { audioCtx.resume(); return; }
           var t0 = audioCtx.currentTime + (delay || 0);
           var osc = audioCtx.createOscillator();
           var gain = audioCtx.createGain();
@@ -508,25 +523,46 @@
           osc.start(t0); osc.stop(t0 + dur + 0.02);
         } catch (e) { /* sound is an instrument, never a blocker */ }
       }
-      /* Phones lock audio until a real tap. The first tap anywhere on
-         the panel unlocks the speaker road (context created/resumed
-         inside the tap), so a switch that says ON means sound heard. */
-      function unlockAudio() {
+      /* AUTOMATIC SOUND. She comes up ON. Phones lock audio until a
+         real tap — the platform's rule, not hers — so the first tap
+         ANYWHERE on her face is the unlock, and it answers with the
+         proof tones the moment the engine is running. Tones are only
+         ever scheduled on a running context, never on a locked one. */
+      var audioUnlocked = false;
+      function unlockAudio(proof) {
         if (!soundOn) return;
         try {
           var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
+          if (!AC) { audioUnlocked = true; return; }
           if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === "suspended") audioCtx.resume();
+          if (audioCtx.state === "running") {
+            audioUnlocked = true;
+            if (proof) sndOK(); /* the audible proof: two tones, out loud */
+            return;
+          }
+          var done = function () {
+            if (audioCtx && audioCtx.state === "running") {
+              audioUnlocked = true;
+              if (proof) sndOK();
+            }
+          };
+          var p = audioCtx.resume();
+          if (p && p.then) p.then(done); else setTimeout(done, 60);
         } catch (e) { /* no audio road on this device; the screens say so */ }
       }
       function firstTapUnlock() {
-        unlockAudio();
+        unlockAudio(true);
         window.removeEventListener("pointerdown", firstTapUnlock, true);
         window.removeEventListener("touchend", firstTapUnlock, true);
       }
       window.addEventListener("pointerdown", firstTapUnlock, true);
       window.addEventListener("touchend", firstTapUnlock, true);
+      /* If the platform suspends the engine while she's open (a call
+         comes in, the page sleeps), the next touch wakes it again —
+         sound ON never quietly becomes sound gone. */
+      window.addEventListener("pointerdown", function () {
+        if (soundOn && audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      }, true);
 
       function sndClick() { tone(840, 0.06, "square", 0.03); }
       function sndOK() { tone(660, 0.09, "square", 0.04); tone(990, 0.12, "square", 0.04, 0.1); }
@@ -867,14 +903,14 @@
           el("feedVal").textContent = lastFeedSecs.toFixed(1) + "s of 30s budget";
 
           el("lastLine").textContent =
-            "LAST REPORT " + whenStr(lastReportTime) + " — " + evs.length +
+            "LAST AUTO-READ " + whenStr(lastReportTime) + " — " + evs.length +
             " events · biggest " + (biggest ? "M" + biggest.mag.toFixed(1) : "—");
           el("dot-report").classList.remove("hidden");
           el("dot-graph").classList.remove("hidden");
           el("dot-stations").classList.remove("hidden");
           el("dot-map").classList.remove("hidden");
 
-          setStatus("REPORT POSTED — " + whenStr(lastReportTime), "live");
+          setStatus("AUTO-UPDATED FROM THE USGS FEED — " + whenStr(lastReportTime), "live");
           btn.disabled = false;
           sndOK();
           drawGraph();
@@ -893,29 +929,39 @@
 
       /* ---------- switches ---------- */
       el("soundBtn").addEventListener("click", function () {
+        if (!audioUnlocked) {
+          /* The first touch on the switch is the unlock, never a
+             mute: she stays ON and answers with the proof tones. */
+          soundOn = true;
+          this.textContent = "ON"; this.className = "on";
+          unlockAudio(true);
+          return;
+        }
         if (soundOn) {
-          sndClick(); /* the click is heard, then the sound goes off */
+          sndClick(); /* the click is heard, then she mutes for the moment */
           soundOn = false;
-          this.textContent = "OFF"; this.className = "";
+          this.textContent = "MUTED"; this.className = "";
         } else {
           soundOn = true;
           this.textContent = "ON"; this.className = "on";
-          unlockAudio(); /* this tap itself unlocks the speaker road */
-          sndOK();       /* the audible proof: two tones, out loud */
+          unlockAudio(true); /* back on, with the proof tones */
         }
       });
+      function startAuto() {
+        if (!watchTimer) watchTimer = setInterval(runReport, 60000);
+      }
       el("watchBtn").addEventListener("click", function () {
         if (watchTimer) {
           sndClick();
           clearInterval(watchTimer); watchTimer = null;
           this.textContent = "OFF"; this.className = "";
-          setStatus("WATCH OFF — LAST REPORT STANDS", "");
+          setStatus("AUTO-UPDATE PAUSED — LAST READ STANDS", "");
         } else {
           this.textContent = "ON"; this.className = "on";
           sndClick();
           runReport();
-          watchTimer = setInterval(runReport, 60000);
-          setStatus("24-HOUR WATCH ON — RE-READING EVERY 60 SECONDS", "live");
+          startAuto();
+          setStatus("AUTO-UPDATE ON — RE-READING THE USGS FEED EVERY 60 SECONDS", "live");
         }
       });
       /* ---------- radio: the listening post (SomaFM, free link) ---------- */
@@ -974,7 +1020,7 @@
             }
             body.appendChild(ol);
           }
-          addNote(body, "Updates are free, automatic, and for life — the Python core (updater.py, or the detector's --update run) does the fetching, verifying, and applying.");
+          addNote(body, "Road Two — program updates are free, automatic, and for life: the Python core (updater.py, or the detector's --update run) does the fetching, verifying, and applying. Road One — her USGS data — updates itself on the index and never touches this shelf.");
         }).catch(function () {
           body.innerHTML = "";
           addNote(body, "The shelf record could not be read from this page — when the panel is opened as a bare file, some browsers will not let it read its own shelf file. Nothing is wrong: run the Python core (updater.py) and it prints the shelf in full.");
@@ -1068,10 +1114,10 @@
         sndMeter(Math.min(1, motionLast / 6));
       });
 
-      /* deep link: #run posts a report on open (the Captain's preview road) */
-      if (window.location.hash && window.location.hash.indexOf("run") >= 0) {
-        setTimeout(runReport, 400);
-      }
+      /* AUTO-UPDATE AT OPEN: she reads the USGS feed on her own the
+         moment she opens — no press, no deep link needed — and the
+         60-second auto-read stands from the same moment. */
+      setTimeout(function () { runReport(); startAuto(); }, 400);
     </script>
   </body>
 </html>

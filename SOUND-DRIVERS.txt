@@ -16,11 +16,17 @@ owner can see exactly what her sound stands on.
             fetch: the browser talks to the phone's own audio stack
             (iPhone: Core Audio under Safari; Android: the system
             audio under Chrome).
-   unlock:  phones lock audio until a real tap. The first tap
-            anywhere on the panel creates/resumes the audio context
-            inside that tap; the SOUND switch turned ON does the
-            same and answers with two audible tones, so ON means
-            heard. The radio starts only from its own PLAY tap.
+   unlock:  phones lock audio until a real tap. Sound is
+            AUTOMATIC: she comes up ON, and ANY first tap anywhere
+            on the panel — not just the switch — creates/resumes
+            the audio context inside that tap and answers with two
+            audible proof tones once the engine is running, so ON
+            means heard. Tones are scheduled only on a running
+            context. The SOUND switch only mutes her for the
+            moment; its first touch is the unlock, never a mute.
+            If the platform suspends the engine while she is open,
+            the next touch resumes it. The radio starts only from
+            its own PLAY tap.
    verify:  the browser itself reports the audio context running;
             the confirmation tones are the owner's own ears.
 

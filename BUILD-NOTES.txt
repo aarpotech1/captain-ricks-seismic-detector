@@ -191,3 +191,31 @@ ADDENDUM 2 — DEC 23, 2026, NIGHT: THE CONTROLLER AND THE ANTENNAS
   are Apple's, inside iOS), Android (same interface, maker's
   drivers), desktop core (no local sensor claimed; her antennas
   there are the feeds). install.py carries it — 27 files now.
+
+ADDENDUM — THE AUTO ROADS (the Captain's orders, Dec 23, 2026, late)
+------------------------------------------------------------------
+* ROAD ONE MADE THE DEFAULT: the panels no longer wait for a
+  press or a #run deep link. At open she reads the USGS feed on
+  her own and the 60-second re-read stands from the same moment;
+  the old 24-HOUR WATCH switch is now the AUTO-UPDATE switch
+  (ON at open; OFF pauses, the last read stands). Her face says
+  it in the Captain's terms — AUTO-UPDATED FROM THE USGS PAGE
+  SHE'S LINKED TO — and the index line reads LAST AUTO-READ with
+  the time. The Updates screen names the two roads apart: Road
+  One (her data, from USGS, data only) and Road Two (her
+  program, house update packages, checksum-verified, applied at
+  open). The Python core's roads did not change.
+* AUTOMATIC SOUND: soundOn at open, as before — now the unlock
+  carries the proof tones from ANY first tap (the resume promise
+  is awaited; tones schedule only on a running context — tone()
+  returns early on a non-running engine after asking it to
+  resume). The SOUND switch's first touch is the unlock, never
+  a mute (the stray-tap trap is closed in the shipped panels,
+  not only the Space); past the unlock it reads MUTED/ON as a
+  mute for the moment. A suspended engine is resumed by the next
+  touch anywhere. SOUND-DRIVERS.txt and the face note state the
+  behavior in plain words. Sound resources unchanged: her tones
+  are synthesized in-house on the Web Audio road (W3C standard,
+  no files, nothing fetched, nothing paid); the fleet's native
+  media road (SDL, libsdl-org on GitHub, zlib) stands named in
+  SOUND-DRIVERS.txt as before.
