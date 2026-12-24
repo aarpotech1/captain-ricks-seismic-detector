@@ -1,0 +1,66 @@
+GUMROAD LISTING — CAPTAIN RICK'S SEISMIC DETECTOR
+(Prepared aboard the package; the listing itself is placed from
+this copy when the package lands. Cover image: the helm-console
+picture — captain-rick-helm-console.jpg, riding in this package.)
+
+TITLE
+-----
+Captain Rick's Seismic Detector
+
+PRICE
+-----
+$5.99
+
+DESCRIPTION
+-----------
+THIS IS NOT A TOY. This is a real detection device.
+
+Captain Rick's Seismic Detector reads REAL seismic data from the
+live USGS earthquake feed — the same feed the world's
+seismologists publish to — and reports what the ground did:
+every earthquake in the past day, counted and sorted; the biggest
+event with its USGS energy estimate; the nearest event to your
+home ground; the seismic stations standing around the event and
+around you, and which of them are still operating. Every event
+carries its own road out to the USGS "Did You Feel It?" report
+form, so the moment you feel the ground move, you can say so
+where it counts.
+
+Her face is a ship's instrument panel: the Captain's picture, the
+big REPORT EARTHQUAKES button, a LIVE MAP with the quakes plotted
+at their real coordinates and home marked, the 24-hour graph, the
+load meters, the station analysis, and your phone's own motion
+sensing where your device exposes it — each instrument on its own
+screen, sound behind its own switch.
+
+BUILT TO RUN 24 HOURS A DAY — the watch polls the feed around the
+clock and speaks up for new earthquakes at M2.5 and above.
+
+BUY IT ONCE — IT'S YOURS FOR LIFE. $5.99, once. No expiry, no
+rental, no renewal. Updates are free and automatic, for life —
+she checks the house herself, verifies every update's checksum,
+and applies it on her own.
+
+WORKS ON ALL PHONES — iPhone Safari (including older) and Android
+Chrome — and the Python core runs on Windows and Linux. Where a
+device does not expose a sensor, the screen says so plainly and
+everything else works in full. No dead buttons.
+
+She detects and reports. She does not predict earthquakes, and
+she claims nothing she cannot show.
+
+All assets ride in the download — panel, map machinery, the
+Captain's picture, readable source, license. Only live data (the
+USGS feed, the station registry, map tiles) comes over the wire
+when she runs.
+
+By AARPOTECH, under the AARPOTECH Attribution License.
+
+WHAT YOU GET
+------------
+The full program (captain-ricks-seismic-detector.zip): the
+detector core in readable Python (standard library only), the
+panel, the live map machinery, the Captain's picture, the
+automatic updater, the house installer and uninstaller, the
+optional Essence Browser add-on form, the license, and the
+papers. One product — there is no demo; this is the whole device.

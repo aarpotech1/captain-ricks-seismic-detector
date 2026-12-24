@@ -1,0 +1,112 @@
+CAPTAIN RICK'S SEISMIC DETECTOR — BUILD NOTES
+Built December 23, 2026 (the Captain's order, 20:22), by AARPOTECH.
+
+WHAT SHE IS
+-----------
+The Movement Detector's machinery — live USGS feed, quake list with
+magnitude and distance from home, M2.5+ watch, seismic station
+analysis, the REPORT road out to USGS Did You Feel It — stood up as
+her own standalone program under her own name: her own folder, her
+own panel, her own papers. The Movement Detector's own files were
+not touched, renamed, or deleted. She adds what the Captain
+ordered on top: the live map, the update-package system, the
+Essence Browser add-on form, and the Captain's helm-console picture
+on her face.
+
+THIS IS NOT A TOY — she reads REAL seismic data and reports it.
+She detects and reports; she does not predict.
+
+TERMS (the Captain's final word)
+--------------------------------
+$5.99, once. BUY IT ONCE — IT'S YOURS FOR LIFE. No expiry of any
+kind. Built to run 24 hours a day. Updates free and automatic, for
+life. One product — there is no demo. Under the AARPOTECH
+Attribution License (LICENSE.txt).
+
+COMPILE
+-------
+All 5 Python files (detector core, updater, package maker,
+installer, uninstaller) compile clean under the bench Python
+3.14.11. The panel's own script passes node --check.
+
+LIVE VERIFICATION — REAL USGS FEED (Dec 24, 01:26–01:31 UTC)
+------------------------------------------------------------
+Past-day feed, read live by the Python core:
+  257 events on the feed at first read (255 a few minutes later —
+  the USGS revises its feed as events settle; both engines read
+  the same settled feed and agreed on every stable number).
+  Bands: under M1: 41 · M1–2.9: 188 · M3–4.9: 22 · M5+: 5.
+  BIGGEST: M5.3, South Sandwich Islands region, 2026-12-23 16:21
+    UTC, depth 35 km, 7,735 mi from home; energy ~5.62e12 J,
+    about 1.3 kilotons TNT (USGS estimate).
+  NEAREST: M1.6, 6 km NW of Ridgely, Tennessee, 514 mi from home.
+  MOST RECENT: M2.6, 135 km SSE of Perryville, Alaska, 01:21 UTC.
+  Fetch load 0.6s of the 30s budget.
+Station analysis (FDSN), same run:
+  Around the biggest event: 2 stations on record within 10
+    degrees, 2 operating; closest II HOPE, Hope Point, South
+    Georgia Island, 497 mi.
+  Around home: 688 stations on record within ~300 mi, 321
+    operating; closest LM NE8K, Bath, MI, 10 mi.
+The panel's own parsing code, run in node against the same live
+feeds, returned the same biggest event (us7000u83r, M5.3, 7,735
+mi), the same nearest (Ridgely, Tennessee, 514 mi), the same most
+recent (M2.6), and the same station counts (2/2; 688/321, same
+closest 5 in the same order). The DYFI road answers live (the
+USGS data/dyfi page and a per-event tellus page both returned
+HTTP 200).
+Face picture: rendered from the real panel with a live report
+posted (255 events, biggest M5.3) — in the sandbox the browser
+has no direct internet route, so the render ran through a
+same-origin relay that fetched the real USGS/FDSN responses
+verbatim; only the two data-endpoint addresses in the render copy
+pointed at the relay. The shipped panel points at the real
+addresses, and her logic was verified against the live feeds
+directly (above).
+
+UPDATE SYSTEM — BENCH PROOF
+---------------------------
+Two test packages made with make_update_package.py:
+  Package 1 (Bench Proof, 2 files): APPLIED — both files landed
+    checksum-verified; shelf.json recorded it with its zip SHA-256
+    (196e67e9…) and the time (2026-12-24 01:33 UTC); the package
+    was consumed and staging purged.
+  Package 2 (payload byte changed after checksums were made):
+    REFUSED — "checksum mismatch: VERSION.txt — not applied"; the
+    package was moved to updates/refused/ unapplied, and the
+    program's VERSION.txt still reads stamp 1.
+  Staging left behind after both runs: none.
+The house check reads the program's private GitHub shelf
+(updates/index.json) with the house sign-in where the machine
+carries one, and says so plainly where it cannot.
+
+INSTALL / UNINSTALL — BENCH PROOF
+---------------------------------
+install.py placed all 25 program files into a clean folder,
+checksum-verified every copy (the manifest re-verified
+independently, 25/25), and the installed core compiled clean.
+uninstall.py removed exactly the install record — 27 removals
+(25 files + manifest + install report). The one file left
+standing was the __pycache__ copy my own compile check had just
+made in the bench folder — not in the install record, so the
+uninstaller named it and left it, exactly as designed. Files an
+owner makes afterwards (the seismic log, the shelf record) are
+not the installer's to take and are left standing, named.
+
+THE ADD-ON
+----------
+addon/ carries the detector in the Essence Browser's own add-on
+pattern (a named tile carrying the door it opens), self-contained
+with her own assets. Optional means optional: the owner adds her
+by choice and removes her the same way; nothing installs itself.
+
+MAP
+---
+The house map control (Meta hatch-maps) with its helper, local
+copies in assets/ — the Captain's ask named OpenStreetMap tiles
+"or an equivalent free shelf"; the house runtime is the
+equivalent used, its attribution kept visible on the map. Quakes
+plot as magnitude-scaled circles (green under M3, amber M3–4.9,
+red M5+); home is a marked place; tapping a quake names it. On a
+device where the map cannot run, the screen says so and the
+report and graph carry the same readings.

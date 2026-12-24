@@ -1,0 +1,996 @@
+<!-- CAPTAIN RICK'S SEISMIC DETECTOR — ESSENCE BROWSER ADD-ON EDITION.
+     OPTIONAL: the owner adds this screen to their Essence Browser by choice.
+     Nothing installs itself; see ADDON-README.txt in this folder. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Captain Rick's Seismic Detector</title>
+    <link rel="stylesheet" href="assets/hatch-maps.css" />
+    <style>
+      :root {
+        --well: #050807;
+        --phosphor: #46ff7a;
+        --cyan: #57e6ff;
+        --amber: #ffb62e;
+        --red: #ff4038;
+        --ink: #c8d2cc;
+        --ink-dim: #7e8a83;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        font-family: ui-monospace, "Share Tech Mono", SFMono-Regular, Menlo, monospace;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 600px at 50% -10%, #232a26 0%, transparent 60%),
+          radial-gradient(900px 500px at 85% 110%, #1b201d 0%, transparent 55%),
+          repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
+          #0b0d0c;
+        min-height: 100vh;
+        padding: 18px 12px 28px;
+      }
+      .chassis {
+        position: relative;
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 22px 20px 18px;
+        border-radius: 10px;
+        background: linear-gradient(160deg, #565d63 0%, #3a3f44 34%, #2b2f33 68%, #3d4247 100%);
+        box-shadow:
+          inset 0 2px 0 rgba(255,255,255,.35),
+          inset 0 -3px 0 rgba(0,0,0,.55),
+          inset 2px 0 0 rgba(255,255,255,.12),
+          inset -2px 0 0 rgba(0,0,0,.35),
+          0 24px 60px rgba(0,0,0,.75),
+          0 4px 14px rgba(0,0,0,.6);
+      }
+      .chassis::before {
+        content: "";
+        position: absolute; inset: 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(0,0,0,.55);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 rgba(255,255,255,.14);
+        pointer-events: none;
+      }
+      .screw {
+        position: absolute; width: 17px; height: 17px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #aab2b8, #5c6369 55%, #24272a 100%);
+        box-shadow: inset 0 -2px 3px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.6);
+        z-index: 3;
+      }
+      .screw.tl { top: 10px; left: 10px; } .screw.tr { top: 10px; right: 10px; }
+      .screw.bl { bottom: 10px; left: 10px; } .screw.br { bottom: 10px; right: 10px; }
+      .plate { text-align: center; padding: 4px 8px 2px; }
+      .brand {
+        font-family: "Arial Black", "Segoe UI", sans-serif; font-weight: 700; letter-spacing: .35em;
+        color: var(--ink-dim); font-size: 12px; text-transform: uppercase;
+      }
+      h1 {
+        font-family: "Arial Black", "Segoe UI", sans-serif; font-weight: 900; letter-spacing: .05em;
+        margin: 6px 0 2px; font-size: clamp(21px, 5vw, 38px); line-height: 1.12;
+        color: #e8f2ec; text-shadow: 0 0 18px rgba(70,255,122,.25), 0 2px 0 rgba(0,0,0,.6);
+        text-transform: uppercase;
+      }
+      .sub { color: var(--ink-dim); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+      .captain {
+        display: block; margin: 14px auto 4px; width: min(340px, 78vw); height: 300px;
+        object-fit: cover; object-position: 50% 18%;
+        border-radius: 8px; border: 2px solid #10151a;
+        box-shadow: 0 10px 26px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.15);
+      }
+      .status {
+        display: flex; align-items: center; gap: 10px; justify-content: center;
+        margin: 12px auto 2px; color: var(--ink); font-size: 14px; letter-spacing: .08em;
+        text-align: center; flex-wrap: wrap;
+      }
+      .lamp {
+        width: 13px; height: 13px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #9fb3a8, #44514a 60%, #141a17 100%);
+        box-shadow: inset 0 -2px 3px rgba(0,0,0,.7), 0 0 0 2px rgba(0,0,0,.45);
+        flex: none;
+      }
+      .lamp.live { background: radial-gradient(circle at 35% 30%, #d8ffe2, var(--phosphor) 55%, #0d5c26 100%); box-shadow: 0 0 12px rgba(70,255,122,.8), 0 0 0 2px rgba(0,0,0,.45); }
+      .lamp.busy { background: radial-gradient(circle at 35% 30%, #fff3d0, var(--amber) 55%, #7a4d00 100%); box-shadow: 0 0 12px rgba(255,182,46,.8), 0 0 0 2px rgba(0,0,0,.45); }
+      .lamp.err  { background: radial-gradient(circle at 35% 30%, #ffd9d6, var(--red) 55%, #6e0f0b 100%); box-shadow: 0 0 12px rgba(255,64,56,.8), 0 0 0 2px rgba(0,0,0,.45); }
+      .report-btn {
+        display: block; width: 100%; max-width: 720px; margin: 16px auto 6px;
+        min-height: 84px; padding: 18px 16px; cursor: pointer;
+        font-family: "Arial Black", "Segoe UI", sans-serif; font-weight: 900; letter-spacing: .1em;
+        font-size: clamp(19px, 4.5vw, 30px); text-transform: uppercase;
+        color: #06130a; background: linear-gradient(180deg, #8dffb0 0%, var(--phosphor) 45%, #22c653 100%);
+        border: 2px solid #0a2e16; border-radius: 10px;
+        box-shadow: 0 6px 0 #0a2e16, 0 12px 26px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.55), 0 0 26px rgba(70,255,122,.28);
+      }
+      .report-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a2e16, 0 6px 14px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.4); }
+      .report-btn:disabled { filter: grayscale(.5) brightness(.75); cursor: wait; transform: none; }
+      .menu { max-width: 720px; margin: 14px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 560px) { .menu { grid-template-columns: 1fr; } }
+      .menu-btn {
+        min-height: 62px; padding: 12px 14px; cursor: pointer;
+        font-family: inherit; font-size: 16px; letter-spacing: .1em; text-transform: uppercase;
+        color: var(--ink); background: linear-gradient(180deg, #3d4348, #272b2f);
+        border: 1px solid rgba(0,0,0,.7); border-radius: 8px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 4px 10px rgba(0,0,0,.5);
+      }
+      .menu-btn:active { transform: translateY(2px); }
+      .menu-btn .dot { color: var(--phosphor); }
+      .switch-row {
+        display: flex; gap: 18px; justify-content: center; align-items: center;
+        margin: 14px auto 0; flex-wrap: wrap; font-size: 14px; letter-spacing: .08em;
+      }
+      .switch-row button {
+        cursor: pointer; font-family: inherit; font-size: 14px; letter-spacing: .08em;
+        color: var(--ink); background: #272b2f; border: 1px solid rgba(0,0,0,.7);
+        border-radius: 6px; padding: 8px 14px; min-height: 44px;
+      }
+      .switch-row button.on { color: #06130a; background: var(--phosphor); border-color: #0a2e16; font-weight: 700; }
+      .screen { display: none; }
+      .screen.active { display: block; }
+      .screen-head {
+        display: flex; align-items: center; gap: 12px; max-width: 960px; margin: 16px auto 0;
+      }
+      .screen-head h2 {
+        font-family: "Arial Black", "Segoe UI", sans-serif; font-size: clamp(16px, 3.5vw, 22px); font-weight: 900;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--cyan);
+        margin: 0; text-shadow: 0 0 10px rgba(87,230,255,.35);
+      }
+      .back-btn {
+        cursor: pointer; font-family: inherit; font-size: 15px; letter-spacing: .08em;
+        color: #06130a; background: var(--cyan); border: 1px solid #0b3540; border-radius: 6px;
+        padding: 10px 16px; min-height: 48px; font-weight: 700; white-space: nowrap;
+      }
+      .well {
+        background: var(--well);
+        border: 1px solid rgba(0,0,0,.8);
+        border-radius: 8px;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 0 4px 18px rgba(0,0,0,.85);
+        padding: 14px 16px; margin: 14px auto 0; max-width: 960px;
+      }
+      .well h3 {
+        font-family: "Arial Black", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700;
+        letter-spacing: .25em; text-transform: uppercase; color: var(--cyan);
+        margin: 0 0 10px; text-shadow: 0 0 10px rgba(87,230,255,.35);
+      }
+      .line { font-size: 15px; line-height: 1.55; color: var(--ink); word-wrap: break-word; }
+      .line .k { color: var(--ink-dim); letter-spacing: .06em; }
+      .big { color: var(--phosphor); }
+      .near { color: var(--amber); }
+      .note { color: var(--ink-dim); font-size: 13px; line-height: 1.5; }
+      .hidden { display: none; }
+      ol.events { margin: 6px 0 0; padding-left: 26px; }
+      ol.events li { font-size: 14px; line-height: 1.6; color: var(--ink); }
+      a.road { color: var(--cyan); }
+      #mapBox {
+        width: 100%; height: 460px; max-width: 960px; margin: 14px auto 0;
+        border-radius: 8px; overflow: hidden; background: #0a0f0d;
+        border: 1px solid rgba(0,0,0,.8);
+      }
+      @media (max-width: 560px) { #mapBox { height: 380px; } }
+      canvas.chart { width: 100%; height: 240px; display: block; }
+      canvas.trace { width: 100%; height: 120px; display: block; }
+      .meter-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+      .meter-name { width: 170px; font-size: 14px; letter-spacing: .08em; color: var(--ink); }
+      .meter-track {
+        flex: 1; min-width: 140px; height: 22px; border-radius: 5px;
+        background: #10151a; border: 1px solid rgba(0,0,0,.8);
+        box-shadow: inset 0 2px 8px rgba(0,0,0,.85); overflow: hidden;
+      }
+      .meter-fill { height: 100%; width: 0%; transition: width .5s ease; }
+      .meter-fill.g { background: linear-gradient(180deg, #8dffb0, #22c653); }
+      .meter-fill.y { background: linear-gradient(180deg, #ffe29a, #e79a00); }
+      .meter-fill.r { background: linear-gradient(180deg, #ff9a94, #d92318); }
+      .meter-val { width: 150px; font-size: 14px; color: var(--ink); }
+      .tone-btn {
+        cursor: pointer; font-family: inherit; font-size: 13px; letter-spacing: .08em;
+        color: var(--ink); background: #272b2f; border: 1px solid rgba(0,0,0,.7);
+        border-radius: 6px; padding: 8px 12px; min-height: 44px;
+      }
+      footer {
+        max-width: 960px; margin: 14px auto 0; text-align: center;
+        color: var(--ink-dim); font-size: 12px; line-height: 1.6; letter-spacing: .05em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chassis">
+      <div class="screw tl"></div><div class="screw tr"></div>
+      <div class="screw bl"></div><div class="screw br"></div>
+
+      <!-- ============ INDEX ============ -->
+      <section id="scr-index" class="screen active">
+        <div class="plate">
+          <div class="brand">AARPOTECH</div>
+          <h1>Captain Rick's Seismic Detector</h1>
+          <div class="sub">Real seismic detection &middot; USGS live feed &middot; built to run 24 hours a day</div>
+          <img class="captain" src="captain-rick-helm-console.jpg" alt="Captain Rick at the helm console of the SS Doober" />
+          <div class="status"><span id="lamp" class="lamp"></span><span id="status">STANDBY — PRESS THE BUTTON FOR THE PAST DAY'S EARTHQUAKES</span></div>
+        </div>
+
+        <button id="reportBtn" class="report-btn" type="button">Report Earthquakes</button>
+        <div id="lastLine" class="line" style="text-align:center; min-height:24px;"></div>
+
+        <div class="menu">
+          <button class="menu-btn" type="button" data-go="scr-report">Earthquake Report <span id="dot-report" class="dot hidden">&#9679;</span></button>
+          <button class="menu-btn" type="button" data-go="scr-map">Live Map <span id="dot-map" class="dot hidden">&#9679;</span></button>
+          <button class="menu-btn" type="button" data-go="scr-graph">Graph &amp; Meters <span id="dot-graph" class="dot hidden">&#9679;</span></button>
+          <button class="menu-btn" type="button" data-go="scr-stations">Station Analysis <span id="dot-stations" class="dot hidden">&#9679;</span></button>
+          <button class="menu-btn" type="button" data-go="scr-motion">Phone Motion</button>
+          <button class="menu-btn" type="button" data-go="scr-updates">Updates</button>
+          <button class="menu-btn" type="button" data-go="scr-about">About This Device</button>
+        </div>
+
+        <div class="switch-row">
+          <span>SOUND</span>
+          <button id="soundBtn" class="on" type="button">ON</button>
+          <span>24-HOUR WATCH</span>
+          <button id="watchBtn" type="button">OFF</button>
+        </div>
+        <div class="note" style="text-align:center; margin-top:8px;">
+          The watch re-reads the feed every 60 seconds while this page stays open.
+          The Python core's watch mode runs the same watch around the clock.
+        </div>
+      </section>
+
+      <!-- ============ REPORT ============ -->
+      <section id="scr-report" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Earthquake Report</h2>
+        </div>
+        <div class="well">
+          <h3>Past Day — USGS Live Feed</h3>
+          <div id="reportBody">
+            <div class="note">No report yet. Press REPORT EARTHQUAKES on the index.</div>
+          </div>
+        </div>
+        <div class="well">
+          <h3>The Report Road</h3>
+          <div class="line">Felt an earthquake? File your own report with the USGS —
+            <a class="road" href="https://earthquake.usgs.gov/data/dyfi/" target="_blank" rel="noopener">Did You Feel It?</a>
+            Every event in the list above carries its own report link.</div>
+        </div>
+      </section>
+
+      <!-- ============ LIVE MAP ============ -->
+      <section id="scr-map" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Live Map</h2>
+        </div>
+        <div id="mapBox"></div>
+        <div class="well">
+          <div id="mapNote" class="line">The map plots the earthquakes from the latest report, at their real coordinates, with home marked. Run a report first, then open the map.</div>
+          <div class="note" style="margin-top:8px;">
+            Circles are sized and colored by magnitude: green under M3, amber M3–4.9, red M5 and up.
+            Map data: &copy; OpenStreetMap contributors —
+            <a class="road" href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">Map Data Legal Notices</a>.
+            If the live map cannot run on this device, the report list and the graph carry the same readings.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GRAPH & METERS ============ -->
+      <section id="scr-graph" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Graph &amp; Meters</h2>
+        </div>
+        <div class="well">
+          <h3>Earthquakes Per Hour — Past 24 Hours</h3>
+          <canvas id="graphCanvas" class="chart"></canvas>
+          <div id="graphNote" class="note">No report yet — the graph draws from the live feed when a report runs. Bar color follows the biggest quake in that hour.</div>
+        </div>
+        <div class="well">
+          <h3>Load Meters</h3>
+          <div class="meter-row">
+            <div class="meter-name">BIGGEST QUAKE</div>
+            <span id="bigLamp" class="lamp"></span>
+            <div class="meter-track"><div id="bigFill" class="meter-fill g"></div></div>
+            <div id="bigVal" class="meter-val">—</div>
+            <button id="bigTone" class="tone-btn" type="button">Hear the meter</button>
+          </div>
+          <div class="meter-row">
+            <div class="meter-name">FEED LOAD</div>
+            <span id="feedLamp" class="lamp"></span>
+            <div class="meter-track"><div id="feedFill" class="meter-fill g"></div></div>
+            <div id="feedVal" class="meter-val">—</div>
+          </div>
+          <div class="note">Meters follow the house doctrine: green working easy, yellow working, red flat-out. The biggest-quake meter reads magnitude on the M0–M10 scale; the feed-load meter reads the feed fetch against its 30-second budget.</div>
+        </div>
+      </section>
+
+      <!-- ============ STATIONS ============ -->
+      <section id="scr-stations" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Station Analysis</h2>
+        </div>
+        <div class="well">
+          <h3>Around The Biggest Event</h3>
+          <div id="stationBigBody"><div class="note">Runs with the report — the stations around the biggest quake of the day.</div></div>
+        </div>
+        <div class="well">
+          <h3>Around Home</h3>
+          <div id="stationHomeBody"><div class="note">Runs with the report — the stations watching over home ground.</div></div>
+        </div>
+      </section>
+
+      <!-- ============ PHONE MOTION ============ -->
+      <section id="scr-motion" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Phone Motion</h2>
+        </div>
+        <div class="well">
+          <h3>This Phone's Own Motion Sensor</h3>
+          <div class="line">Where this device exposes its motion sensor to the browser, this screen reads it live — the phone's own movement, on its own meter and trace. It is a local motion reading for the device in your hand; it is not a USGS station and it does not replace the feed.</div>
+          <div class="meter-row" style="margin-top:12px;">
+            <div class="meter-name">PHONE MOTION</div>
+            <span id="motionLamp" class="lamp"></span>
+            <div class="meter-track"><div id="motionFill" class="meter-fill g"></div></div>
+            <div id="motionVal" class="meter-val">—</div>
+          </div>
+          <canvas id="motionCanvas" class="trace"></canvas>
+          <div id="motionNote" class="note" style="margin-top:10px;">Press START and this screen answers — with live readings where the sensor is exposed, or a plain statement where it is not.</div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="motionBtn" class="tone-btn" type="button" style="min-height:52px; font-size:15px;">Start phone motion sensing</button>
+            <button id="motionTone" class="tone-btn" type="button" style="min-height:52px;">Hear the meter</button>
+          </div>
+          <div id="motionPeak" class="line" style="margin-top:10px;">Peak since start: —</div>
+        </div>
+      </section>
+
+      <!-- ============ UPDATES ============ -->
+      <section id="scr-updates" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>Updates</h2>
+        </div>
+        <div class="well">
+          <h3>Automatic Updates — Free, For Life</h3>
+          <div class="line">Buy it once — it's yours for life. Updates are free, and they apply themselves: the Python core checks the house (the aarpotech1 GitHub) for update packages, downloads them in order, verifies every file's checksum, applies them automatically, and clears the staging shelf. Nothing to buy again, nothing to renew.</div>
+          <div style="margin-top:12px;">
+            <button id="shelfBtn" class="tone-btn" type="button" style="min-height:52px; font-size:15px;">Read the update shelf</button>
+          </div>
+          <div id="shelfBody" style="margin-top:10px;">
+            <div class="note">The shelf record lists every update package applied to this copy, and when it landed.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="scr-about" class="screen">
+        <div class="screen-head">
+          <button class="back-btn" type="button" data-go="scr-index">&#9664; Index</button>
+          <h2>About This Device</h2>
+        </div>
+        <div class="well">
+          <h3>A Real Detection Device</h3>
+          <div class="line">This is not a toy. Captain Rick's Seismic Detector reads REAL seismic data from the live USGS earthquake feed — the same feed the world's seismologists publish to — and, where a phone exposes its own motion sensor, reads that too. It detects earthquakes and reports them: what happened, where, how big, how far from home, and which seismic stations stand around it. It does not predict earthquakes, and it claims nothing it cannot show.</div>
+          <div class="line" style="margin-top:10px;">Terms: <b>BUY IT ONCE — IT'S YOURS FOR LIFE.</b> $5.99, once. No expiry, no rental, no renewal. Updates are free and automatic, for life. Built to run 24 hours a day.</div>
+          <div class="line" style="margin-top:10px;">Works on all phones — iPhone Safari (including older) and Android Chrome — and the Python core runs on Windows and Linux. Where a device does not expose a sensor, the screen says so plainly and the rest of the device works in full.</div>
+          <div class="line" style="margin-top:10px;">Data: USGS earthquake feed &middot; IRIS/EarthScope FDSN station service &middot; map data &copy; OpenStreetMap contributors.</div>
+          <div class="line" style="margin-top:10px;">"Captain Rick's Seismic Detector, by AARPOTECH" — under the AARPOTECH Attribution License (LICENSE.txt rides in the package).</div>
+        </div>
+      </section>
+
+      <footer>
+        Home ground: Lansing/Holt, MI (42.6915, &minus;84.5484). Distances are counted from home.<br />
+        This device detects and reports what the ground did — it does not predict anything.
+        Nothing is recorded by the panel; the only network traffic is the public data lookups (USGS, FDSN, map tiles).
+      </footer>
+    </div>
+
+    <script src="assets/hatch-maps.js"></script>
+    <script src="assets/map_helpers.js"></script>
+    <script>
+      "use strict";
+      var HOME = { lat: 42.6915, lon: -84.5484 };
+      var HOME_NAME = "home (Lansing/Holt, MI)";
+      var USGS_DAY = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
+      var STATION_SERVICE = "https://service.iris.edu/fdsnws/station/1/query";
+      var DYFI_HOME = "https://earthquake.usgs.gov/data/dyfi/";
+
+      var lastEvents = null;      // events from the latest report
+      var lastBiggest = null;
+      var lastFeedSecs = null;
+      var lastReportTime = null;
+      var watchTimer = null;
+
+      function el(id) { return document.getElementById(id); }
+      function fmtNum(n) { return n.toLocaleString("en-US"); }
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function whenStr(epochMs) {
+        var d = new Date(epochMs);
+        return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()) +
+               " " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + " UTC";
+      }
+      function haversineMi(lat1, lon1, lat2, lon2) {
+        var R = 3958.8;
+        var p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+        var dp = (lat2 - lat1) * Math.PI / 180;
+        var dl = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dp / 2) * Math.sin(dp / 2) +
+                Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+        return 2 * R * Math.asin(Math.sqrt(a));
+      }
+      // USGS Gutenberg-Richter energy relation (U.S. Government work,
+      // public domain): log10 E = 1.5 M + 4.8, E in joules; TNT at the
+      // standard 4.184e9 J per ton. Same formula as the Python core.
+      function fmtEnergy(mag) {
+        var joules = Math.pow(10, 1.5 * mag + 4.8);
+        var tons = joules / 4.184e9, tnt;
+        if (tons >= 1e6) tnt = (tons / 1e6).toFixed(1) + " megatons of TNT";
+        else if (tons >= 1e3) tnt = (tons / 1e3).toFixed(1) + " kilotons of TNT";
+        else if (tons >= 1) tnt = Math.round(tons) + " tons of TNT";
+        else tnt = Math.round(tons * 1000) + " kg of TNT";
+        return "~" + joules.toExponential(2) + " J \u2014 about " + tnt + " (USGS energy estimate)";
+      }
+      function fmtEvent(e) {
+        return "M" + e.mag.toFixed(1) + " \u2014 " + e.place + " \u2014 " + whenStr(e.time) +
+               " \u2014 depth " + Math.round(e.depthKm) + " km \u2014 " +
+               fmtNum(Math.round(e.distMi)) + " mi from " + HOME_NAME;
+      }
+      function addLine(parent, key, text, cls) {
+        var div = document.createElement("div");
+        div.className = "line";
+        if (key) {
+          var k = document.createElement("span");
+          k.className = "k";
+          k.textContent = key + " ";
+          div.appendChild(k);
+        }
+        var t = document.createElement("span");
+        if (cls) t.className = cls;
+        t.textContent = text;
+        div.appendChild(t);
+        parent.appendChild(div);
+        return div;
+      }
+      function addNote(parent, text) {
+        var div = document.createElement("div");
+        div.className = "note";
+        div.textContent = text;
+        parent.appendChild(div);
+        return div;
+      }
+
+      /* ---------- sound: the house sound rule, behind its switch ---------- */
+      var soundOn = true, audioCtx = null;
+      function tone(freq, dur, type, vol, delay) {
+        if (!soundOn) return;
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var t0 = audioCtx.currentTime + (delay || 0);
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || "square";
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(vol || 0.04, t0);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t0); osc.stop(t0 + dur + 0.02);
+        } catch (e) { /* sound is an instrument, never a blocker */ }
+      }
+      function sndClick() { tone(840, 0.06, "square", 0.03); }
+      function sndOK() { tone(660, 0.09, "square", 0.04); tone(990, 0.12, "square", 0.04, 0.1); }
+      function sndErr() { tone(150, 0.22, "sawtooth", 0.05); }
+      function sndMeter(frac) { tone(180 + frac * 700, 0.35, "sine", 0.06); }
+
+      /* ---------- navigation: index -> instrument windows ---------- */
+      function go(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+        el(id).classList.add("active");
+        window.scrollTo(0, 0);
+        if (id === "scr-map") openMap();
+        if (id === "scr-graph") drawGraph();
+        if (id === "scr-motion") drawTrace();
+      }
+      var navBtns = document.querySelectorAll("[data-go]");
+      for (var nb = 0; nb < navBtns.length; nb++) {
+        navBtns[nb].addEventListener("click", function () {
+          sndClick();
+          go(this.getAttribute("data-go"));
+        });
+      }
+
+      /* ---------- feed parsing (same rules as the Python core) ---------- */
+      function parseEvents(data) {
+        var out = [];
+        var feats = (data && data.features) || [];
+        for (var i = 0; i < feats.length; i++) {
+          var p = feats[i].properties || {};
+          var g = (feats[i].geometry && feats[i].geometry.coordinates) || null;
+          if (p.mag === null || p.mag === undefined || !g) continue;
+          out.push({
+            id: feats[i].id,
+            mag: p.mag,
+            place: p.place || "unknown place",
+            time: p.time,
+            depthKm: g[2],
+            lat: g[1],
+            lon: g[0],
+            distMi: haversineMi(HOME.lat, HOME.lon, g[1], g[0]),
+            url: p.url || null
+          });
+        }
+        return out;
+      }
+      // The station service answers one row per station epoch, so count
+      // each distinct station once — the Python core's rule.
+      function parseStations(text, lat, lon) {
+        var byKey = {};
+        var lines = text.split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line || line.charAt(0) === "#") continue;
+          var parts = line.split("|");
+          if (parts.length < 6) continue;
+          var slat = parseFloat(parts[2]), slon = parseFloat(parts[3]);
+          if (!isFinite(slat) || !isFinite(slon)) continue;
+          var net = parts[0].trim(), sta = parts[1].trim();
+          var end = (parts[7] || "").trim();
+          var key = net + "." + sta;
+          var dist = haversineMi(lat, lon, slat, slon);
+          var cur = byKey[key];
+          if (!cur) {
+            byKey[key] = {
+              network: net, station: sta,
+              name: (parts[5] || "").trim() || "unnamed site",
+              distMi: dist, operating: !end, end: end
+            };
+          } else {
+            if (dist < cur.distMi) cur.distMi = dist;
+            if (!end) { cur.operating = true; cur.end = ""; }
+            else if (end > cur.end) { cur.end = end; }
+          }
+        }
+        var all = Object.keys(byKey).map(function (k) { return byKey[k]; });
+        all.sort(function (a, b) { return a.distMi - b.distMi; });
+        var operating = 0;
+        for (var j = 0; j < all.length; j++) if (all[j].operating) operating++;
+        return { count: all.length, operating: operating, closest: all.slice(0, 5) };
+      }
+
+      /* ---------- meters: green-yellow-red, lamp + bar ---------- */
+      function meterBand(frac) { return frac >= 0.75 ? "r" : frac >= 0.45 ? "y" : "g"; }
+      function setMeter(fillEl, lampEl, frac) {
+        frac = Math.max(0, Math.min(1, frac));
+        var band = meterBand(frac);
+        fillEl.style.width = (frac * 100).toFixed(0) + "%";
+        fillEl.className = "meter-fill " + band;
+        lampEl.className = "lamp" + (band === "r" ? " err" : band === "y" ? " busy" : " live");
+      }
+      function setStatus(text, mode) {
+        el("status").textContent = text;
+        el("lamp").className = "lamp" + (mode ? " " + mode : "");
+      }
+
+      /* ---------- graph: earthquakes per hour, past 24 hours ---------- */
+      function drawGraph() {
+        var canvas = el("graphCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var dpr = window.devicePixelRatio || 1;
+        var W = canvas.clientWidth, H = canvas.clientHeight;
+        if (W === 0) return;
+        if (canvas.width !== Math.round(W * dpr)) {
+          canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        }
+        var ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#050807"; ctx.fillRect(0, 0, W, H);
+        if (!lastEvents) return;
+        var now = Date.now();
+        var buckets = [], i;
+        for (i = 0; i < 24; i++) buckets.push({ count: 0, max: 0 });
+        for (i = 0; i < lastEvents.length; i++) {
+          var ageH = Math.floor((now - lastEvents[i].time) / 3600000);
+          if (ageH < 0) ageH = 0;
+          if (ageH > 23) continue;
+          var b = buckets[23 - ageH];
+          b.count++;
+          if (lastEvents[i].mag > b.max) b.max = lastEvents[i].mag;
+        }
+        var maxCount = 1;
+        for (i = 0; i < 24; i++) if (buckets[i].count > maxCount) maxCount = buckets[i].count;
+        var padL = 30, padB = 20, padT = 14;
+        var plotW = W - padL - 8, plotH = H - padT - padB;
+        var bw = plotW / 24;
+        ctx.strokeStyle = "rgba(126,138,131,.4)";
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH); ctx.stroke();
+        ctx.font = "10px monospace"; ctx.fillStyle = "#7e8a83"; ctx.textAlign = "right";
+        ctx.fillText(String(maxCount), padL - 4, padT + 4);
+        ctx.fillText("0", padL - 4, padT + plotH);
+        for (i = 0; i < 24; i++) {
+          var bk = buckets[i];
+          var h = (bk.count / maxCount) * plotH;
+          var x = padL + i * bw;
+          ctx.fillStyle = bk.count === 0 ? "rgba(70,255,122,.08)" :
+            bk.max >= 5 ? "#ff4038" : bk.max >= 3 ? "#ffb62e" : "#46ff7a";
+          ctx.fillRect(x + 1, padT + plotH - h, bw - 2, h);
+          if (bk.count > 0) {
+            ctx.fillStyle = "#c8d2cc"; ctx.textAlign = "center";
+            ctx.fillText(String(bk.count), x + bw / 2, padT + plotH - h - 3);
+          }
+          if (i % 6 === 0) {
+            ctx.fillStyle = "#7e8a83"; ctx.textAlign = "center";
+            ctx.fillText("-" + (23 - i) + "h", x + bw / 2, H - 6);
+          }
+        }
+        el("graphNote").textContent =
+          "Each bar counts one hour, oldest at the left. Color follows the biggest quake in that hour: green under M3, amber M3–4.9, red M5 and up.";
+      }
+
+      /* ---------- live map (house map control; local copies ride in assets/) ---------- */
+      var mapHandle = null, mapMounted = false, mapFailed = false;
+      function quakesGeoJSON(evs) {
+        var feats = [];
+        for (var i = 0; i < evs.length; i++) {
+          feats.push({
+            type: "Feature",
+            properties: { mag: evs[i].mag, place: evs[i].place },
+            geometry: { type: "Point", coordinates: [evs[i].lon, evs[i].lat] }
+          });
+        }
+        return { type: "FeatureCollection", features: feats };
+      }
+      function quakesOverlay(evs) {
+        return {
+          id: "quakes",
+          data: quakesGeoJSON(evs),
+          layers: [{
+            id: "quakes-circles", type: "circle", source: "quakes",
+            paint: {
+              "circle-radius": ["interpolate", ["linear"], ["get", "mag"], 0, 3, 3, 6, 5, 11, 7, 17],
+              "circle-color": ["step", ["get", "mag"], "#46ff7a", 3, "#ffb62e", 5, "#ff4038"],
+              "circle-opacity": 0.8,
+              "circle-stroke-color": "#06130a",
+              "circle-stroke-width": 1
+            }
+          }]
+        };
+      }
+      function mapUnavailable() {
+        mapFailed = true;
+        el("mapNote").textContent =
+          "The live map cannot run on this device. The earthquake report and the graph carry the same readings — nothing is lost.";
+      }
+      function openMap() {
+        if (mapFailed) return;
+        if (mapMounted) { refreshMapNote(); return; }
+        if (!window.MapHelpers || !window.HatchMaps) { mapUnavailable(); return; }
+        var overlays = [];
+        if (lastEvents && lastEvents.length) overlays.push(quakesOverlay(lastEvents));
+        try {
+          mapHandle = MapHelpers.mountMap(el("mapBox"), {
+            places: [{ label: "HOME — Lansing/Holt, MI", lat: HOME.lat, lng: HOME.lon }],
+            baseStyle: "dark",
+            overlays: overlays,
+            tooltip: function (f) {
+              return "M" + Number(f.properties.mag).toFixed(1) + " — " + f.properties.place;
+            }
+          }, mapUnavailable);
+        } catch (e) { mapUnavailable(); return; }
+        if (mapHandle) { mapMounted = true; refreshMapNote(); }
+      }
+      function refreshMapNote() {
+        if (lastEvents && lastReportTime) {
+          el("mapNote").textContent =
+            "Plotted: the report of " + whenStr(lastReportTime) + " — " +
+            lastEvents.length + " earthquakes at their real coordinates, home marked.";
+        }
+      }
+      function updateMap() {
+        if (!mapMounted || !mapHandle || !lastEvents) return;
+        try {
+          var src = mapHandle.getSource && mapHandle.getSource("quakes");
+          if (src && src.setData) src.setData(quakesGeoJSON(lastEvents));
+        } catch (e) { /* the note carries the plot's as-of time either way */ }
+        refreshMapNote();
+      }
+
+      /* ---------- station analysis ---------- */
+      function stationInto(bodyEl, lat, lon, radiusDeg, radiusDesc, label) {
+        bodyEl.innerHTML = "";
+        addNote(bodyEl, "Asking the station service…");
+        var url = STATION_SERVICE + "?format=text&level=station" +
+                  "&latitude=" + lat.toFixed(4) + "&longitude=" + lon.toFixed(4) +
+                  "&maxradius=" + radiusDeg.toFixed(2);
+        fetch(url).then(function (r) {
+          if (!r.ok && r.status !== 204) throw new Error("station HTTP " + r.status);
+          return r.text();
+        }).then(function (text) {
+          var res = parseStations(text, lat, lon);
+          bodyEl.innerHTML = "";
+          addLine(bodyEl, label + ":",
+            res.count + " stations on record within " + radiusDesc + " (" +
+            res.operating + " still operating).");
+          if (res.closest.length) {
+            addLine(bodyEl, null, "Closest 5:", null);
+            var ol = document.createElement("ol");
+            ol.className = "events";
+            for (var i = 0; i < res.closest.length; i++) {
+              var s = res.closest[i];
+              var li = document.createElement("li");
+              li.textContent = s.network + " " + s.station + " — " + s.name + " — " +
+                fmtNum(Math.round(s.distMi)) + " mi (" +
+                (s.operating ? "operating" : "closed " + s.end.slice(0, 4)) + ")";
+              ol.appendChild(li);
+            }
+            bodyEl.appendChild(ol);
+          } else {
+            addNote(bodyEl, "No stations on record within that radius.");
+          }
+        }).catch(function () {
+          bodyEl.innerHTML = "";
+          addNote(bodyEl, "The station service could not be reached from this browser. Station analysis runs in full in the Python core.");
+        });
+      }
+      function runStations() {
+        if (lastBiggest) {
+          stationInto(el("stationBigBody"), lastBiggest.lat, lastBiggest.lon, 10,
+            "10 degrees (~690 mi)", "AROUND THE BIGGEST EVENT");
+        }
+        stationInto(el("stationHomeBody"), HOME.lat, HOME.lon, 300 / 69.0,
+          "~300 mi of " + HOME_NAME, "AROUND HOME");
+      }
+
+      /* ---------- the report ---------- */
+      function runReport() {
+        var btn = el("reportBtn");
+        btn.disabled = true;
+        setStatus("READING THE USGS FEED…", "busy");
+        var t0 = Date.now();
+        fetch(USGS_DAY).then(function (r) {
+          if (!r.ok) throw new Error("USGS HTTP " + r.status);
+          return r.json();
+        }).then(function (data) {
+          lastFeedSecs = (Date.now() - t0) / 1000;
+          var evs = parseEvents(data);
+          evs.sort(function (a, b) { return b.time - a.time; });
+          lastEvents = evs;
+          lastReportTime = Date.now();
+          var feedCount = (data.metadata && data.metadata.count) || evs.length;
+
+          var body = el("reportBody");
+          body.innerHTML = "";
+          addLine(body, "USGS FEED COUNT:",
+            feedCount + " events in the past day; " + evs.length + " with magnitude readings.");
+
+          var bands = { under: 0, small: 0, mid: 0, big: 0 };
+          var biggest = null, nearest = null, i, e;
+          for (i = 0; i < evs.length; i++) {
+            e = evs[i];
+            if (e.mag < 1) bands.under++;
+            else if (e.mag < 3) bands.small++;
+            else if (e.mag < 5) bands.mid++;
+            else bands.big++;
+            if (!biggest || e.mag > biggest.mag) biggest = e;
+            if (!nearest || e.distMi < nearest.distMi) nearest = e;
+          }
+          lastBiggest = biggest;
+          addLine(body, "BY SIZE:",
+            "under M1: " + bands.under + " · M1–2.9: " + bands.small +
+            " · M3–4.9: " + bands.mid + " · M5+: " + bands.big);
+
+          if (evs.length) {
+            addLine(body, "BIGGEST:", fmtEvent(biggest), "big");
+            addLine(body, "BIGGEST ENERGY:", fmtEnergy(biggest.mag));
+            addLine(body, "NEAREST TO HOME:", fmtEvent(nearest), "near");
+            addLine(body, "MOST RECENT:", fmtEvent(evs[0]));
+            addLine(body, null, "10 most recent — each carries its own USGS report link:", null);
+            var ol = document.createElement("ol");
+            ol.className = "events";
+            var top = evs.slice(0, 10);
+            for (i = 0; i < top.length; i++) {
+              var li = document.createElement("li");
+              li.textContent = fmtEvent(top[i]) + "  ";
+              if (top[i].id) {
+                var a = document.createElement("a");
+                a.className = "road";
+                a.href = "https://earthquake.usgs.gov/earthquakes/eventpage/" + top[i].id + "/tellus";
+                a.target = "_blank"; a.rel = "noopener";
+                a.textContent = "[report feeling it]";
+                li.appendChild(a);
+              }
+              ol.appendChild(li);
+            }
+            body.appendChild(ol);
+          } else {
+            addNote(body, "No events with magnitude readings in this feed.");
+          }
+
+          /* meters */
+          if (biggest) {
+            setMeter(el("bigFill"), el("bigLamp"), biggest.mag / 10);
+            el("bigVal").textContent = "M" + biggest.mag.toFixed(1) + " of M10";
+          }
+          setMeter(el("feedFill"), el("feedLamp"), lastFeedSecs / 30);
+          el("feedVal").textContent = lastFeedSecs.toFixed(1) + "s of 30s budget";
+
+          el("lastLine").textContent =
+            "LAST REPORT " + whenStr(lastReportTime) + " — " + evs.length +
+            " events · biggest " + (biggest ? "M" + biggest.mag.toFixed(1) : "—");
+          el("dot-report").classList.remove("hidden");
+          el("dot-graph").classList.remove("hidden");
+          el("dot-stations").classList.remove("hidden");
+          el("dot-map").classList.remove("hidden");
+
+          setStatus("REPORT POSTED — " + whenStr(lastReportTime), "live");
+          btn.disabled = false;
+          sndOK();
+          drawGraph();
+          updateMap();
+          runStations();
+        }).catch(function () {
+          var body = el("reportBody");
+          body.innerHTML = "";
+          addNote(body, "The USGS feed could not be reached from this browser. Nothing was counted; try the button again.");
+          setStatus("FEED UNREACHABLE — TRY AGAIN", "err");
+          btn.disabled = false;
+          sndErr();
+        });
+      }
+      el("reportBtn").addEventListener("click", function () { sndClick(); runReport(); });
+
+      /* ---------- switches ---------- */
+      el("soundBtn").addEventListener("click", function () {
+        soundOn = !soundOn;
+        this.textContent = soundOn ? "ON" : "OFF";
+        this.className = soundOn ? "on" : "";
+        if (soundOn) sndClick();
+      });
+      el("watchBtn").addEventListener("click", function () {
+        if (watchTimer) {
+          clearInterval(watchTimer); watchTimer = null;
+          this.textContent = "OFF"; this.className = "";
+          setStatus("WATCH OFF — LAST REPORT STANDS", "");
+        } else {
+          this.textContent = "ON"; this.className = "on";
+          sndClick();
+          runReport();
+          watchTimer = setInterval(runReport, 60000);
+          setStatus("24-HOUR WATCH ON — RE-READING EVERY 60 SECONDS", "live");
+        }
+      });
+      el("bigTone").addEventListener("click", function () {
+        if (lastBiggest) sndMeter(lastBiggest.mag / 10);
+        else { sndClick(); el("bigVal").textContent = "run a report first"; }
+      });
+
+      /* ---------- update shelf reader ---------- */
+      el("shelfBtn").addEventListener("click", function () {
+        sndClick();
+        var body = el("shelfBody");
+        body.innerHTML = "";
+        addNote(body, "Reading the shelf record…");
+        fetch("updates/shelf.json").then(function (r) {
+          if (!r.ok) throw new Error("shelf HTTP " + r.status);
+          return r.json();
+        }).then(function (shelf) {
+          body.innerHTML = "";
+          var applied = (shelf && shelf.applied) || [];
+          if (!applied.length) {
+            addLine(body, "SHELF:", "no update packages applied to this copy yet — she stands as built.");
+          } else {
+            addLine(body, "SHELF:", applied.length + " update package(s) applied to this copy:");
+            var ol = document.createElement("ol");
+            ol.className = "events";
+            for (var i = 0; i < applied.length; i++) {
+              var li = document.createElement("li");
+              li.textContent = "Package " + applied[i].package + " — " + applied[i].name +
+                " — applied " + applied[i].applied_at;
+              ol.appendChild(li);
+            }
+            body.appendChild(ol);
+          }
+          addNote(body, "Updates are free, automatic, and for life — the Python core (updater.py, or the detector's --update run) does the fetching, verifying, and applying.");
+        }).catch(function () {
+          body.innerHTML = "";
+          addNote(body, "The shelf record could not be read from this page — when the panel is opened as a bare file, some browsers will not let it read its own shelf file. Nothing is wrong: run the Python core (updater.py) and it prints the shelf in full.");
+        });
+      });
+
+      /* ---------- phone motion: this device's own sensor, where exposed ---------- */
+      var motionOn = false, motionPeak = 0, motionLast = 0, traceData = [];
+      function drawTrace() {
+        var canvas = el("motionCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var dpr = window.devicePixelRatio || 1;
+        var W = canvas.clientWidth, H = canvas.clientHeight;
+        if (W === 0) return;
+        if (canvas.width !== Math.round(W * dpr)) {
+          canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        }
+        var ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#050807"; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(126,138,131,.35)";
+        ctx.beginPath(); ctx.moveTo(0, H - 12); ctx.lineTo(W, H - 12); ctx.stroke();
+        if (traceData.length < 2) return;
+        ctx.strokeStyle = "#46ff7a"; ctx.lineWidth = 1.6; ctx.beginPath();
+        var step = W / 119;
+        for (var i = 0; i < traceData.length; i++) {
+          var x = i * step;
+          var y = H - 12 - Math.min(H - 20, traceData[i] * 14);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      function onMotion(ev) {
+        var a = ev.accelerationIncludingGravity;
+        if (!a || a.x === null) return;
+        var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+        var net = Math.abs(mag - 9.81);
+        motionLast = net;
+        if (net > motionPeak) {
+          motionPeak = net;
+          el("motionPeak").textContent =
+            "Peak since start: " + motionPeak.toFixed(2) + " m/s² of motion above gravity";
+        }
+        setMeter(el("motionFill"), el("motionLamp"), net / 6);
+        el("motionVal").textContent = net.toFixed(2) + " m/s²";
+        traceData.push(net);
+        if (traceData.length > 120) traceData.shift();
+        drawTrace();
+      }
+      function motionStart() {
+        var note = el("motionNote");
+        if (typeof window.DeviceMotionEvent === "undefined") {
+          note.textContent = "This device does not expose motion sensing to the browser. The USGS feed instruments on the other screens work in full — nothing else is lost.";
+          sndErr();
+          return;
+        }
+        var begin = function () {
+          window.addEventListener("devicemotion", onMotion, true);
+          motionOn = true; motionPeak = 0; traceData = [];
+          el("motionBtn").textContent = "Stop phone motion sensing";
+          note.textContent = "Sensing live. Move the phone and watch the meter and the trace — this is the device's own motion, read on the spot.";
+          sndOK();
+        };
+        if (typeof window.DeviceMotionEvent.requestPermission === "function") {
+          window.DeviceMotionEvent.requestPermission().then(function (state) {
+            if (state === "granted") begin();
+            else {
+              note.textContent = "Motion permission was not granted, so this screen cannot read the sensor. The USGS feed instruments work in full either way.";
+              sndErr();
+            }
+          }).catch(function () {
+            note.textContent = "The permission request did not complete. The USGS feed instruments work in full either way.";
+            sndErr();
+          });
+        } else {
+          begin();
+        }
+      }
+      function motionStop() {
+        window.removeEventListener("devicemotion", onMotion, true);
+        motionOn = false;
+        el("motionBtn").textContent = "Start phone motion sensing";
+        el("motionNote").textContent = "Sensing stopped. The last readings stand above.";
+      }
+      el("motionBtn").addEventListener("click", function () {
+        sndClick();
+        if (motionOn) motionStop(); else motionStart();
+      });
+      el("motionTone").addEventListener("click", function () {
+        sndMeter(Math.min(1, motionLast / 6));
+      });
+
+      /* deep link: #run posts a report on open (the Captain's preview road) */
+      if (window.location.hash && window.location.hash.indexOf("run") >= 0) {
+        setTimeout(runReport, 400);
+      }
+    </script>
+  </body>
+</html>
