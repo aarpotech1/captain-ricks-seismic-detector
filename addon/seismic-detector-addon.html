@@ -189,6 +189,15 @@
         color: var(--ink); background: #272b2f; border: 1px solid rgba(0,0,0,.7);
         border-radius: 6px; padding: 8px 12px; min-height: 44px;
       }
+      /* The controller road: a connected mouse is a first-class
+         controller here — hover answers on every control, the same
+         as a finger's press. Standard pointer input only; nothing
+         mouse-specific is built in. */
+      .report-btn:hover { filter: brightness(1.07); }
+      .menu-btn:hover { background: linear-gradient(180deg, #495057, #31363b); }
+      .back-btn:hover { filter: brightness(1.08); }
+      .tone-btn:hover, .switch-row button:hover { background: #343a3f; }
+      .switch-row button.on:hover { background: var(--phosphor); }
       footer {
         max-width: 960px; margin: 14px auto 0; text-align: center;
         color: var(--ink-dim); font-size: 12px; line-height: 1.6; letter-spacing: .05em;

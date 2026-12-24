@@ -45,6 +45,7 @@ FILES = [
     "addon/ADDON-README.txt",
     "README.txt",
     "SOUND-DRIVERS.txt",
+    "ANTENNA-DRIVERS.txt",
     "LICENSE.txt",
     "LISTING.txt",
     "MARKETING.txt",

@@ -1,0 +1,60 @@
+CAPTAIN RICK'S SEISMIC DETECTOR — ANTENNA (SENSOR) DRIVERS MANIFEST
+manifest: seismic-antennas/1
+The Captain's doctrine: the phone's sensors are her antennas. This
+manifest names what her antenna side stands on, platform by
+platform, in the fleet's driver doctrine — official maker/OS
+channels ONLY — and records the checks run on the sensor road.
+A program does not install a phone's sensor drivers; the phone's
+maker does, inside the phone's system. What this program installs
+is its own house: the permission road in the panel, checked three
+ways (below), and this manifest aboard the package.
+
+1. iPHONE (Safari, named first)
+   antenna:  the phone's motion sensors (accelerometer, gyroscope)
+   road:     the browser's device-motion interface
+             (DeviceMotionEvent); the panel reads
+             accelerationIncludingGravity on its meter and trace.
+   permit:   iOS 13 and later lock motion behind the owner's own
+             tap — the panel's START button asks
+             (DeviceMotionEvent.requestPermission); granted reads
+             live, denied prints the plain statement on the screen.
+   drivers:  Apple's, inside iOS. Channel: iOS updates, Apple's
+             own — directed, never fetched by this program.
+   verify:   the bench check, path B and C (below).
+
+2. ANDROID (Chrome)
+   antenna:  the phone's motion sensors, same interface
+   road:     DeviceMotionEvent on a secure (HTTPS) page; no
+             permission gate on Chrome's road — the START button
+             begins the reading directly.
+   drivers:  the device maker's, inside Android. Channel: the
+             maker's / OS updates — directed, never fetched.
+   verify:   the bench check, path B (the granted road is the
+             same code path once permission exists).
+
+3. WINDOWS / LINUX (the Python core's machines)
+   antenna:  none local, and the papers say so: the core reads no
+             motion sensor on a desktop machine. Her antennas
+             there are the network feeds themselves — the USGS
+             earthquake feed and the FDSN station registry.
+   drivers:  none claimed, none installed.
+
+THE CHECKS — RUN ON BOTH PANELS (program + add-on), DEC 23, 2026
+----------------------------------------------------------------
+The Phone Motion screen's road, driven in the bench harness:
+  Path A — no motion interface on the device: the screen prints
+    its plain statement ("does not expose motion sensing") and
+    every other instrument works in full. PASS, both panels.
+  Path B — permission GRANTED (the iPhone road): sensing starts
+    live; fed test motion, the meter read 3.19 m/s² above gravity
+    (fill 53%), the peak line recorded it, and STOP stopped it.
+    PASS, both panels.
+  Path C — permission DENIED: the screen prints its plain
+    statement ("permission was not granted") and nothing dresses
+    itself as live. PASS, both panels.
+What the bench cannot do is hold a real phone: the live-sensor
+reading on a Captain's own iPhone is proven the day he presses
+START — the road is the platform's own, and the checks above
+cover every branch the panel itself controls.
+
+"Captain Rick's Seismic Detector, by AARPOTECH"

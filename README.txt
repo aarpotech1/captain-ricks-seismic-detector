@@ -89,6 +89,10 @@ WHAT'S IN THE PACKAGE
   README.txt                         this file
   SOUND-DRIVERS.txt                  the sound-driver manifest — what
                                      her sound stands on, per platform
+  ANTENNA-DRIVERS.txt                the antenna (sensor) driver
+                                     manifest — the phone's sensors
+                                     are her antennas; what that road
+                                     stands on, checked three ways
   LICENSE.txt                        the AARPOTECH Attribution License
   LISTING.txt                        the store listing copy
   MARKETING.txt                      the launch post copy

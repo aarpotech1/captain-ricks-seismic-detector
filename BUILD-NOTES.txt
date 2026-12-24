@@ -157,3 +157,37 @@ program's own core against the raw feed: 256 events on the feed,
 stations around home 688 on record / 321 operating, closest
 LM NE8K, Bath, MI, 10 mi; around the biggest event 2 / 2,
 closest II HOPE, 497 mi.
+
+ADDENDUM 2 — DEC 23, 2026, NIGHT: THE CONTROLLER AND THE ANTENNAS
+------------------------------------------------------------------
+* THE CONTROLLER (the Captain's correction + suspicion): no
+  mouse is built into the program — a connected mouse is her
+  CONTROLLER, standard pointer input beside touch. The Captain
+  suspected missing controller support was what failed his
+  REPORT press. The audit drove every control the controller way
+  (pointerover → pointerdown → pointerup → click) in the bench
+  harness: 17/17 controller checks on BOTH panels — all 24
+  buttons answer the mouse, REPORT included (it posts), the
+  mouse's own pointerdown unlocks the audio road, and a static
+  sweep found NO touch-only gating anywhere in the program panel
+  (no touchstart listeners; the one touchend is the audio-unlock
+  pair, standing beside pointerdown). Named plainly: the fault
+  the Captain suspected does not exist in the shipped program
+  panel — every control was already on click, which mouse and
+  touch both speak. What WAS missing for the controller was
+  hover: buttons now answer a hovering pointer on all five
+  control classes (standard CSS :hover, nothing mouse-specific
+  built in). The wheel: the panel traps no scrolling — the page
+  scrolls as pages do and the map zooms on its own wheel, the
+  platform's standard roads.
+* THE ANTENNAS (the Captain's doctrine: the phone's sensors are
+  her antennas): the Phone Motion road checked three ways on
+  both panels — no-sensor (plain statement), permission denied
+  (plain statement), permission granted (live: meter read
+  3.19 m/s² on fed test motion, peak recorded, stop worked) —
+  6/6 per panel. ANTENNA-DRIVERS.txt joined the package: the
+  sensor-driver manifest in the fleet doctrine — iPhone
+  (DeviceMotionEvent + the owner's-tap permission road; drivers
+  are Apple's, inside iOS), Android (same interface, maker's
+  drivers), desktop core (no local sensor claimed; her antennas
+  there are the feeds). install.py carries it — 27 files now.
